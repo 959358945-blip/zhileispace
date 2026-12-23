@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="pill-nav.css" />
+  <link rel="stylesheet" href="flex-carousel.css" />
 <style>
   :root{
     --bg:#eef1f8; --surface:#ffffff; --surface2:#e3e9f6;
@@ -153,6 +154,10 @@
     .togglebar .hint{display:none}
     .seg{margin-left:0}
   }
+
+    .works-carousel{height:560px;margin:6px -20px 0;border-radius:20px}
+    .works-detail{max-width:720px;margin:14px auto 0;text-align:center;color:var(--muted,#5b6b7f);line-height:1.8;min-height:3.6em}
+    @media (max-width:640px){.works-carousel{height:460px}}
 </style>
 <style>
   /* React Bits Topography background (free library) */
@@ -197,37 +202,9 @@
   </div>
 
   <section id="works">
-    <div class="sec-head"><h2>作品</h2><span>正在做的三件事</span></div>
-
-    <article class="work">
-      <div class="no">壹</div>
-      <div>
-        <h3>Lantern Labyrinth（灯笼迷宫）</h3>
-        <p>我的第一个小游戏：在夜色迷宫里提着灯笼找路。2026 年 12 月 12 日晚以 @zhilei 账号提交到 make.fun 参加迷宫游戏赏金赛，官方校验 16 项全部通过，结果 12 月 28 日公布。</p>
-        <p class="meta">小游戏 · make.fun 参赛作品</p>
-      </div>
-      <span class="pill live">已参赛</span>
-    </article>
-
-    <article class="work">
-      <div class="no">贰</div>
-      <div>
-        <h3>AI 视频创作</h3>
-        <p>用 AI 把照片变成视频：竖屏手势舞、人物替换、一镜到底的近景特写。一直在试新的玩法和镜头语言。</p>
-        <p class="meta">AI 视频 · 持续更新中</p>
-      </div>
-      <span class="pill live">进行中</span>
-    </article>
-
-    <article class="work">
-      <div class="no">叁</div>
-      <div>
-        <h3>一人食家常快手菜</h3>
-        <p>一个人也要好好吃饭。计划在小红书记录 10 分钟、一锅、一碗的家常快手菜，冬天先从热乎的一锅菜开始：黑椒口蘑鸡胸肉、白菜卷火锅、菌菇豆腐煲……</p>
-        <p class="meta">小红书 · 筹备中</p>
-      </div>
-      <span class="pill soon">筹备中</span>
-    </article>
+    <div class="sec-head"><h2>作品</h2><span>正在做的三件事 · 拖动图片看看</span></div>
+    <div id="works-carousel" class="works-carousel"></div>
+    <p id="works-detail" class="works-detail"></p>
   </section>
 
   <section id="sitemap">
@@ -328,6 +305,33 @@
 })();
 </script>
 <script src="topography.js" defer></script>
-<script src="pill-nav.js" defer></script>
+<script src="works-images.js" defer></script>
+  <script src="flex-carousel.js" defer></script>
+  <script src="pill-nav.js" defer></script>
+
+  <script>
+    (function () {
+      window.addEventListener('DOMContentLoaded', function () {
+      var works = [
+        { src: window.WORK_IMAGES.lantern, alt: '剪纸风插画：灯笼迷宫里的小白狗', title: 'Lantern Labyrinth（灯笼迷宫）', subtitle: '小游戏 · make.fun 参赛作品 · 已参赛',
+          detail: '我的第一个小游戏：在夜色迷宫里提着灯笼找路。2026 年 12 月 12 日晚以 @zhilei 账号提交到 make.fun 参加迷宫游戏赏金赛，官方校验 16 项全部通过，结果 12 月 28 日公布。' },
+        { src: window.WORK_IMAGES.aiVideo, alt: '剪纸风插画：小白狗与竖屏手机、胶片和播放按钮', title: 'AI 视频创作', subtitle: 'AI 视频 · 持续更新中',
+          detail: '用 AI 把照片变成视频：竖屏手势舞、人物替换、一镜到底的近景特写。一直在试新的玩法和镜头语言。' },
+        { src: window.WORK_IMAGES.yirenshi, alt: '剪纸风插画：小白狗在冬夜吃一人食小火锅', title: '一人食家常快手菜', subtitle: '小红书 · 筹备中',
+          detail: '一个人也要好好吃饭。计划在小红书记录 10 分钟、一锅、一碗的家常快手菜，冬天先从热乎的一锅菜开始：黑椒口蘑鸡胸肉、白菜卷火锅、菌菇豆腐煲……' }
+      ];
+      var detail = document.getElementById('works-detail');
+      function show(i) { detail.textContent = works[i].detail; }
+      show(0);
+        if (window.initFlexCarousel) {
+          window.initFlexCarousel(document.getElementById('works-carousel'), works, {
+            preset: 'liquid', intro: 'rise', cardHeight: 0.58, gap: 14, radius: 18,
+            fit: 'portrait', autoplay: true, interval: 4, captureWheel: false,
+            onChange: show
+          });
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

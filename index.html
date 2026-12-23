@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="pill-nav.css" />
 <style>
   :root{
     --bg:#eef1f8; --surface:#ffffff; --surface2:#e3e9f6;
@@ -56,9 +57,7 @@
   .sitenav{display:flex;align-items:center;gap:18px;padding:26px 0 6px;flex-wrap:wrap}
   .brand{font-family:"Noto Serif SC",serif;font-weight:900;font-size:20px;letter-spacing:.02em;color:var(--ink);text-decoration:none}
   .brand em{font-style:normal;color:var(--amber)}
-  .sitenav nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-  .sitenav nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;min-height:36px;display:inline-flex;align-items:center;border-radius:8px}
-  .sitenav nav a:hover{color:var(--ink);background:var(--surface2)}
+  .sitenav .pill-nav{margin-left:auto}
 
   .hero{padding:34px 0 8px}
   .hero h1{font-size:clamp(34px,6vw,56px);line-height:1.25;margin:0 0 14px;font-weight:900}
@@ -170,12 +169,17 @@
 <!-- ============ 主页预览 ============ -->
 <div id="view-preview" class="wrap">
   <header class="sitenav">
-    <a class="brand" href="#">zhilei<em>space</em>.cv</a>
-    <nav aria-label="主页导航">
-      <a href="#works">作品</a>
-      <a href="#sitemap">站点地图</a>
-      <a href="#now">最近</a>
-      <a href="#contact">联系</a>
+    <a class="brand" href="#">zhilei<em>.is-a.dev</em></a>
+    <nav class="pill-nav" aria-label="主页导航">
+      <div class="pill-nav__track">
+        <ul class="pill-nav__list">
+          <li class="pill-nav__slot"><a class="pill-nav__item" href="#works"><span class="pill-nav__fill" aria-hidden="true"></span><span class="pill-nav__face">作品</span><span class="pill-nav__face-alt" aria-hidden="true">作品</span></a></li>
+          <li class="pill-nav__slot"><a class="pill-nav__item" href="#sitemap"><span class="pill-nav__fill" aria-hidden="true"></span><span class="pill-nav__face">站点地图</span><span class="pill-nav__face-alt" aria-hidden="true">站点地图</span></a></li>
+          <li class="pill-nav__slot"><a class="pill-nav__item" href="#now"><span class="pill-nav__fill" aria-hidden="true"></span><span class="pill-nav__face">最近</span><span class="pill-nav__face-alt" aria-hidden="true">最近</span></a></li>
+          <li class="pill-nav__slot"><a class="pill-nav__item" href="#contact"><span class="pill-nav__fill" aria-hidden="true"></span><span class="pill-nav__face">联系</span><span class="pill-nav__face-alt" aria-hidden="true">联系</span></a></li>
+        </ul>
+        <span class="pill-nav__dot" aria-hidden="true"></span>
+      </div>
     </nav>
   </header>
 
@@ -324,5 +328,6 @@
 })();
 </script>
 <script src="topography.js" defer></script>
+<script src="pill-nav.js" defer></script>
 </body>
 </html>

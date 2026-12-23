@@ -1,0 +1,127 @@
+/* Pill Nav — adapted from React Bits (reactbits.dev/components/pill-nav)
+   MIT + Commons Clause: free to use in your own site.
+   Plain CSS version for this static page: fill rises through each link,
+   the label rolls over, and an active dot slides between items. */
+
+.pill-nav{
+  --pn-surface:rgba(255,255,255,.72);
+  --pn-edge:rgba(22,38,92,.10);
+  --pn-rim:rgba(255,255,255,.95);
+  --pn-shadow:0 18px 38px -20px rgba(22,38,92,.35),0 6px 16px -10px rgba(22,38,92,.18);
+  --pn-text:#5a6785;
+  --pn-strong:#16203c;
+  --pn-pill:linear-gradient(180deg,#22377a 0%,#16265c 100%);
+  --pn-pill-ink:#ffffff;
+  --pn-dot:#d97a06;
+  --pn-ring:rgba(217,122,6,.55);
+  --pn-h:44px;
+  --pn-inner:36px;
+  --pn-pad:4px;
+  --pn-x:16px;
+  --pn-font:14px;
+  --pn-roll:calc(var(--pn-inner) / 2 + .7em);
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  max-width:100%;
+  padding:var(--pn-pad);
+  border-radius:999px;
+  background:var(--pn-surface);
+  box-shadow:var(--pn-shadow),inset 0 0 0 1px var(--pn-edge),inset 0 1px 0 var(--pn-rim);
+  -webkit-backdrop-filter:blur(20px) saturate(1.6);
+  backdrop-filter:blur(20px) saturate(1.6);
+  font-size:var(--pn-font);
+  line-height:1;
+  -webkit-tap-highlight-color:transparent;
+}
+@media (prefers-color-scheme:dark){
+  .pill-nav{
+    --pn-surface:rgba(21,29,56,.66);
+    --pn-edge:rgba(255,255,255,.09);
+    --pn-rim:rgba(255,255,255,.08);
+    --pn-shadow:0 22px 44px -20px rgba(0,0,0,.8),0 6px 16px -8px rgba(0,0,0,.5);
+    --pn-text:#a3aecb;
+    --pn-strong:#eef1fb;
+    --pn-pill:linear-gradient(180deg,#f6b356 0%,#f2a33c 100%);
+    --pn-pill-ink:#241503;
+    --pn-dot:#f2a33c;
+    --pn-ring:rgba(242,163,60,.55);
+  }
+}
+
+.pill-nav__track{position:relative;height:var(--pn-inner)}
+.pill-nav__list{
+  display:flex;align-items:stretch;gap:2px;height:100%;
+  margin:0;padding:0;list-style:none;
+}
+.pill-nav__slot{display:flex}
+.pill-nav__item{
+  position:relative;
+  display:inline-flex;align-items:center;justify-content:center;
+  height:100%;padding:0 var(--pn-x);
+  border-radius:999px;
+  color:var(--pn-text);
+  font-weight:500;letter-spacing:-.005em;white-space:nowrap;
+  text-decoration:none;cursor:pointer;outline:none;
+  overflow:hidden;isolation:isolate;
+  transition:color .25s ease;
+}
+.pill-nav__item:hover,
+.pill-nav__item:focus-visible,
+.pill-nav__item[aria-current]{color:var(--pn-strong)}
+.pill-nav__item:focus-visible{outline:2px solid var(--pn-ring);outline-offset:-2px}
+
+.pill-nav__face{
+  display:inline-flex;align-items:center;
+  transition:transform .36s cubic-bezier(.22,1,.36,1);
+}
+.pill-nav__face-alt{
+  position:absolute;inset:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:var(--pn-pill-ink);
+  transform:translateY(var(--pn-roll));
+  transition:transform .36s cubic-bezier(.22,1,.36,1);
+}
+.pill-nav__item:hover .pill-nav__face,
+.pill-nav__item:focus-visible .pill-nav__face{
+  transform:translateY(calc(var(--pn-roll) * -1));
+  transition-duration:.5s;
+}
+.pill-nav__item:hover .pill-nav__face-alt,
+.pill-nav__item:focus-visible .pill-nav__face-alt{
+  transform:translateY(0);
+  transition-duration:.5s;
+}
+
+.pill-nav__fill{
+  position:absolute;top:100%;left:50%;z-index:-1;
+  width:calc(100% + 48px);aspect-ratio:1;
+  border-radius:50%;
+  background:var(--pn-pill);
+  transform:translate(-50%,-50%) scale(0);
+  transition:transform .36s cubic-bezier(.4,0,.2,1);
+  pointer-events:none;
+}
+.pill-nav__item:hover .pill-nav__fill,
+.pill-nav__item:focus-visible .pill-nav__fill{
+  transform:translate(-50%,-50%) scale(1);
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+
+.pill-nav__dot{
+  position:absolute;left:0;bottom:3px;z-index:2;
+  width:4px;height:4px;margin-left:-2px;
+  border-radius:999px;background:var(--pn-dot);
+  opacity:0;pointer-events:none;
+  transition:transform .55s cubic-bezier(.34,1.4,.4,1),opacity .25s ease,background-color .3s ease;
+  will-change:transform,opacity;
+}
+.pill-nav[data-dot-lit] .pill-nav__dot{background:var(--pn-pill-ink)}
+
+@media (max-width:560px){
+  .pill-nav{--pn-x:12px;--pn-font:13.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pill-nav__face,.pill-nav__face-alt,.pill-nav__fill,
+  .pill-nav__item,.pill-nav__dot{transition:none}
+}

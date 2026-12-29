@@ -74,6 +74,7 @@ footer{padding:32px 0 42px;text-align:center;color:var(--muted);font-size:11px;l
 <div class="navright">
 <a href="/" data-i18n="toolsNav">AI 工具</a>
 <a href="/rankings/" data-i18n="rankNav">模型榜单</a>
+<a href="/compare/" data-i18n="compareNav">模型对比</a>
 <button class="lang" id="lang">EN / 中文</button>
 </div>
 </nav></div></header>
@@ -143,7 +144,7 @@ footer{padding:32px 0 42px;text-align:center;color:var(--muted);font-size:11px;l
 <script>
 const TEXT={
 zh:{
-toolsNav:"AI 工具",rankNav:"模型榜单",title:"AI 模型竞技场",
+toolsNav:"AI 工具",rankNav:"模型榜单",compareNav:"模型对比",title:"AI 模型竞技场",
 intro:"用公开基准数据观察 AI 模型能力。综合能力分数与使用热度分开统计，让排名更透明，也更容易理解。",
 metricModels:"收录模型",metricModelsSub:"以 Epoch AI 最新可用数据为准",metricSource:"基准数据更新时间",metricCheck:"自动检查频率",every2h:"每 2 小时",metricCheckSub:"GitHub Actions 定时检查，可能略有延迟",
 boardTitle:"模型能力排行榜",boardSub:"综合能力使用 Epoch Capabilities Index（ECI），分数越高代表在其综合基准体系中的能力估计越高。",
@@ -161,7 +162,7 @@ licenseNote:"Epoch AI 数据依 CC BY 许可使用，本站标注来源。第三
 footer:"独立整理的 AI 工具与模型信息平台。",lastCheck:"自动检查时间：",updated:"数据源更新：",modelsFound:"个模型",rank:"#",heatTokens:"近 7 天 Token",heatNoData:"尚无热度数据。配置 OPENROUTER_API_KEY 后，自动任务会抓取 OpenRouter 公开流量数据。"
 },
 en:{
-toolsNav:"AI Tools",rankNav:"Model Rankings",title:"AI Model Arena",
+toolsNav:"AI Tools",rankNav:"Model Rankings",compareNav:"Model Compare",title:"AI Model Arena",
 intro:"Explore AI model capabilities through public benchmarks. Capability scores and usage popularity are kept separate for clearer comparisons.",
 metricModels:"Models indexed",metricModelsSub:"Based on the latest available Epoch AI data",metricSource:"Benchmark data updated",metricCheck:"Automatic checks",every2h:"Every 2 hours",metricCheckSub:"Scheduled by GitHub Actions; may be delayed",
 boardTitle:"Model capability leaderboard",boardSub:"Overall capability uses the Epoch Capabilities Index (ECI). Higher scores indicate higher estimated capability within its benchmark system.",

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AI Navigator 模型竞技场：基于 Epoch AI ECI 公开基准数据的 AI 模型能力排行榜。">
+<meta name="theme-color" content="#080d19">
+<link rel="canonical" href="https://zhilei.is-a.dev/rankings/">
+<title>AI 模型竞技场 — AI Navigator</title>
+<style>
+:root{--bg:#080d19;--panel:#111c30;--line:#263651;--txt:#edf4ff;--muted:#9baac2;--cyan:#65e7ff;--violet:#a58bff;--green:#73e2b3}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b3260 0,transparent 48%),var(--bg);color:var(--txt);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;width:calc(100% - 40px);margin:auto}
+header{position:sticky;top:0;background:#080d19df;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);z-index:5}
+nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:850;letter-spacing:.2px}.brand span{color:var(--cyan)}
+.navright{display:flex;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.navright a:hover{color:var(--cyan)}
+.lang,.control{cursor:pointer;border:1px solid var(--line);background:#111c30;color:var(--txt);border-radius:10px;padding:9px 12px}
+.hero{padding:72px 0 34px;text-align:center}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:800}
+h1{font-size:clamp(34px,6vw,58px);letter-spacing:-1.8px;margin:16px 0 12px;line-height:1.12}
+.shine{background:linear-gradient(90deg,#fff,#76eaff,#ac91ff);color:transparent;background-clip:text}
+.hero p{max-width:760px;margin:0 auto;color:var(--muted);line-height:1.8;font-size:14px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 30px}
+.metric{padding:18px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#14243a,#0e1728)}
+.metric small{display:block;color:var(--muted);font-size:11px;margin-bottom:8px}
+.metric strong{font-size:21px;letter-spacing:.2px}
+.metric .sub{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.panel{border:1px solid var(--line);border-radius:18px;background:#0e1728cc;padding:22px;margin:0 0 22px;box-shadow:0 18px 55px #0002}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.panel h2{font-size:20px;margin:0 0 6px}
+.muted{color:var(--muted);font-size:12px;line-height:1.7}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.tab{border:1px solid var(--line);background:#111c30;color:var(--muted);padding:10px 15px;border-radius:11px;cursor:pointer;font-size:13px}
+.tab.active,.tab:hover{background:linear-gradient(100deg,var(--cyan),#9b9cff);color:#07111d;border-color:transparent;font-weight:750}
+.tab-link{border:1px solid #3b5273;color:#c7d8f2;padding:10px 13px;border-radius:11px;font-size:12px}
+.tab-link:hover{border-color:var(--cyan);color:var(--cyan)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.search{flex:1;min-width:210px;border:1px solid var(--line);background:#0b1424;color:var(--txt);border-radius:10px;padding:11px 13px;outline:none}
+.search:focus,.control:focus{border-color:var(--cyan)}
+.control{font-size:12px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid #22324a;font-size:12px;white-space:nowrap}
+th{color:#9fb3d0;background:#111d30;font-size:11px;font-weight:700;position:sticky;top:0}
+td{color:#dce8fa}
+tbody tr:hover{background:#15243a88}
+.rank{font-weight:850;color:var(--cyan);width:54px}
+.model{font-weight:750;color:#fff}
+.lab{color:#b8c8df}
+.score{font-size:15px;font-weight:850;color:var(--green);font-variant-numeric:tabular-nums}
+.interval{color:var(--muted);font-variant-numeric:tabular-nums}
+.empty{padding:34px 18px;text-align:center;color:var(--muted);line-height:1.8}
+.empty strong{display:block;color:#e8f2ff;font-size:15px;margin-bottom:8px}
+.empty a{color:var(--cyan);text-decoration:underline}
+.badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#65e7ff12;color:var(--cyan);font-size:10px;border:1px solid #65e7ff30}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
+.note{padding:15px;border:1px solid var(--line);border-radius:13px;background:#101b2d}
+.note strong{display:block;font-size:12px;margin-bottom:6px}
+.note p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+.heat-kpis{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
+.heat-kpis span{border:1px solid var(--line);background:#111c30;border-radius:9px;padding:8px 10px;font-size:11px;color:var(--muted)}
+footer{padding:32px 0 42px;text-align:center;color:var(--muted);font-size:11px;line-height:1.8}
+.hidden{display:none!important}
+@media(max-width:700px){.wrap{width:calc(100% - 24px)}nav{padding:12px 0}.navright{gap:12px}.hero{padding:50px 0 24px}.metrics{grid-template-columns:1fr}.metric{padding:14px}.panel{padding:15px}.notes{grid-template-columns:1fr}.panel-head{display:block}.panel-head .badge{margin-top:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="brand" href="/">AI <span>NAVIGATOR</span></a>
+<div class="navright">
+<a href="/" data-i18n="toolsNav">AI 工具</a>
+<a href="/rankings/" data-i18n="rankNav">模型榜单</a>
+<button class="lang" id="lang">EN / 中文</button>
+</div>
+</nav></div></header>
+
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">AI MODEL ARENA · DATA-DRIVEN LEADERBOARD</div>
+<h1><span class="shine" data-i18n="title">AI 模型竞技场</span></h1>
+<p data-i18n="intro">用公开基准数据观察 AI 模型能力。综合能力分数与使用热度分开统计，让排名更透明，也更容易理解。</p>
+</section>
+
+<section class="metrics">
+<div class="metric"><small data-i18n="metricModels">收录模型</small><strong id="modelCount">—</strong><span class="sub" data-i18n="metricModelsSub">以 Epoch AI 最新可用数据为准</span></div>
+<div class="metric"><small data-i18n="metricSource">基准数据更新时间</small><strong id="sourceDate">等待同步</strong><span class="sub">Source: Epoch AI · ECI</span></div>
+<div class="metric"><small data-i18n="metricCheck">自动检查频率</small><strong data-i18n="every2h">每 2 小时</strong><span class="sub" data-i18n="metricCheckSub">GitHub Actions 定时检查，可能略有延迟</span></div>
+</section>
+
+<section class="panel">
+<div class="panel-head">
+<div><h2 data-i18n="boardTitle">模型能力排行榜</h2><div class="muted" data-i18n="boardSub">综合能力使用 Epoch Capabilities Index（ECI），分数越高代表在其综合基准体系中的能力估计越高。</div></div>
+<span class="badge" id="statusBadge">等待首次同步</span>
+</div>
+<div class="tabs">
+<button class="tab active" data-tab="ability" data-i18n="abilityTab">综合能力榜</button>
+<button class="tab" data-tab="heat" data-i18n="heatTab">模型热度榜</button>
+<a class="tab-link" href="https://epoch.ai/eci?eciPreset=math&tab=leaderboard" target="_blank" rel="noopener" data-i18n="mathLink">官方数学 ECI ↗</a>
+<a class="tab-link" href="https://epoch.ai/eci?subset-tab=Software+engineering&tab=leaderboard" target="_blank" rel="noopener" data-i18n="codeLink">官方编程 ECI ↗</a>
+</div>
+
+<div id="abilityPanel">
+<div class="toolbar">
+<input class="search" id="search" type="search" placeholder="搜索模型名称或厂商…">
+<select class="control" id="labFilter"><option value="">全部厂商</option></select>
+<select class="control" id="sortBy"><option value="score">按综合分数排序</option><option value="name">按模型名称排序</option></select>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>#</th><th data-i18n="thModel">模型</th><th data-i18n="thLab">厂商</th><th data-i18n="thScore">ECI 综合分</th><th data-i18n="thRange">90% 可信区间</th><th data-i18n="thBench">评测基准数</th><th data-i18n="thRelease">模型发布日期</th></tr></thead>
+<tbody id="modelRows"></tbody>
+</table>
+</div>
+<div class="muted" id="resultCount" style="margin-top:10px"></div>
+<div class="muted" style="margin-top:12px" id="lastCheck">尚未完成首次自动检查。</div>
+</div>
+
+<div id="heatPanel" class="hidden">
+<div class="heat-kpis"><span data-i18n="heatWindow">统计窗口：最近 7 天</span><span data-i18n="heatBasis">依据：OpenRouter 公开模型 Token 使用量</span></div>
+<div class="muted" data-i18n="heatDisclaimer">热度榜反映 OpenRouter 平台公开流量，不代表全行业使用量，也不代表模型能力；不同厂商 Tokenizer 不同，跨厂商 Token 数仅作近似参考。</div>
+<div id="heatContent" class="empty"><strong data-i18n="heatNotReadyTitle">热度榜尚未启用</strong><span data-i18n="heatNotReady">如需启用，请在 GitHub 仓库 Secrets 中添加 OPENROUTER_API_KEY。无需把密钥写进网页或代码。</span></div>
+</div>
+
+<div class="notes">
+<div class="note"><strong data-i18n="noteECITitle">如何理解 ECI？</strong><p data-i18n="noteECI">ECI 汇总多个基准测试的表现，提供跨基准的综合能力估计。它不是智商分数，也不是模型在每一种任务上的保证。分数适合用于模型间比较，不能孤立解读。</p></div>
+<div class="note"><strong data-i18n="noteTimeTitle">为什么两小时检查一次，分数却不一定变化？</strong><p data-i18n="noteTime">两小时是本站自动检查数据源的频率。Epoch AI 只有在发布新评测或重新拟合指数后才会更新分数；没有新数据时，本站保留原分数并显示真实的数据源更新时间。</p></div>
+</div>
+</section>
+
+<section class="panel">
+<div class="panel-head"><div><h2 data-i18n="sourceTitle">数据来源与方法</h2><div class="muted" data-i18n="sourceSub">公开数据、明确署名、保留原始更新时间。</div></div></div>
+<p class="muted"><a href="https://epoch.ai/eci" target="_blank" rel="noopener" style="color:var(--cyan)">Epoch AI — Epoch Capabilities Index ↗</a> · <a href="https://epoch.ai/data/eci-documentation" target="_blank" rel="noopener" style="color:var(--cyan)">方法说明 ↗</a> · <a href="https://epoch.ai/data/eci_scores.csv" target="_blank" rel="noopener" style="color:var(--cyan)">ECI 原始分数 CSV ↗</a></p>
+<p class="muted" data-i18n="licenseNote">Epoch AI 数据依 CC BY 许可使用，本站标注来源。第三方数据如有独立许可，仍以原始许可为准。</p>
+</section>
+</main>
+
+<footer class="wrap">© 2026 AI Navigator · <span data-i18n="footer">独立整理的 AI 工具与模型信息平台。</span></footer>
+
+<script>
+const TEXT={
+zh:{
+toolsNav:"AI 工具",rankNav:"模型榜单",title:"AI 模型竞技场",
+intro:"用公开基准数据观察 AI 模型能力。综合能力分数与使用热度分开统计，让排名更透明，也更容易理解。",
+metricModels:"收录模型",metricModelsSub:"以 Epoch AI 最新可用数据为准",metricSource:"基准数据更新时间",metricCheck:"自动检查频率",every2h:"每 2 小时",metricCheckSub:"GitHub Actions 定时检查，可能略有延迟",
+boardTitle:"模型能力排行榜",boardSub:"综合能力使用 Epoch Capabilities Index（ECI），分数越高代表在其综合基准体系中的能力估计越高。",
+abilityTab:"综合能力榜",heatTab:"模型热度榜",mathLink:"官方数学 ECI ↗",codeLink:"官方编程 ECI ↗",
+thModel:"模型",thLab:"厂商",thScore:"ECI 综合分",thRange:"90% 可信区间",thBench:"评测基准数",thRelease:"模型发布日期",
+search:"搜索模型名称或厂商…",allLabs:"全部厂商",sortScore:"按综合分数排序",sortName:"按模型名称排序",
+waiting:"等待首次同步",noDataTitle:"正在等待首次数据同步",noData:"部署后可在 GitHub 仓库的 Actions 页面手动运行一次“Update AI Model Rankings”；之后系统会按计划自动检查。",noMatch:"没有找到匹配的模型。",
+heatWindow:"统计窗口：最近 7 天",heatBasis:"依据：OpenRouter 公开模型 Token 使用量",
+heatDisclaimer:"热度榜反映 OpenRouter 平台公开流量，不代表全行业使用量，也不代表模型能力；不同厂商 Tokenizer 不同，跨厂商 Token 数仅作近似参考。",
+heatNotReadyTitle:"热度榜尚未启用",heatNotReady:"如需启用，请在 GitHub 仓库 Secrets 中添加 OPENROUTER_API_KEY。无需把密钥写进网页或代码。",
+noteECITitle:"如何理解 ECI？",noteECI:"ECI 汇总多个基准测试的表现，提供跨基准的综合能力估计。它不是智商分数，也不是模型在每一种任务上的保证。分数适合用于模型间比较，不能孤立解读。",
+noteTimeTitle:"为什么两小时检查一次，分数却不一定变化？",noteTime:"两小时是本站自动检查数据源的频率。Epoch AI 只有在发布新评测或重新拟合指数后才会更新分数；没有新数据时，本站保留原分数并显示真实的数据源更新时间。",
+sourceTitle:"数据来源与方法",sourceSub:"公开数据、明确署名、保留原始更新时间。",
+licenseNote:"Epoch AI 数据依 CC BY 许可使用，本站标注来源。第三方数据如有独立许可，仍以原始许可为准。",
+footer:"独立整理的 AI 工具与模型信息平台。",lastCheck:"自动检查时间：",updated:"数据源更新：",modelsFound:"个模型",rank:"#",heatTokens:"近 7 天 Token",heatNoData:"尚无热度数据。配置 OPENROUTER_API_KEY 后，自动任务会抓取 OpenRouter 公开流量数据。"
+},
+en:{
+toolsNav:"AI Tools",rankNav:"Model Rankings",title:"AI Model Arena",
+intro:"Explore AI model capabilities through public benchmarks. Capability scores and usage popularity are kept separate for clearer comparisons.",
+metricModels:"Models indexed",metricModelsSub:"Based on the latest available Epoch AI data",metricSource:"Benchmark data updated",metricCheck:"Automatic checks",every2h:"Every 2 hours",metricCheckSub:"Scheduled by GitHub Actions; may be delayed",
+boardTitle:"Model capability leaderboard",boardSub:"Overall capability uses the Epoch Capabilities Index (ECI). Higher scores indicate higher estimated capability within its benchmark system.",
+abilityTab:"Capability",heatTab:"Popularity",mathLink:"Official Math ECI ↗",codeLink:"Official Coding ECI ↗",
+thModel:"Model",thLab:"Lab",thScore:"ECI score",thRange:"90% credible interval",thBench:"Benchmarks",thRelease:"Release date",
+search:"Search model or lab…",allLabs:"All labs",sortScore:"Sort by ECI",sortName:"Sort by model name",
+waiting:"Awaiting first sync",noDataTitle:"Waiting for the first data sync",noData:"After deployment, manually run “Update AI Model Rankings” once from the GitHub repository’s Actions page. Scheduled checks will run automatically afterwards.",noMatch:"No matching models found.",
+heatWindow:"Window: last 7 days",heatBasis:"Based on public OpenRouter model token usage",
+heatDisclaimer:"Popularity reflects public traffic on OpenRouter only, not industry-wide usage or model capability. Tokenizers differ across providers, so cross-provider token totals are approximate.",
+heatNotReadyTitle:"Popularity ranking is not enabled yet",heatNotReady:"To enable it, add OPENROUTER_API_KEY under GitHub repository Secrets. Never put the key in website code.",
+noteECITitle:"How should ECI be read?",noteECI:"ECI combines results from multiple benchmarks into an overall capability estimate. It is not an IQ score or a guarantee for every task. Compare models with it; do not interpret it in isolation.",
+noteTimeTitle:"Why can the score stay unchanged after a two-hour check?",noteTime:"Two hours is this site's source-check interval. Epoch AI updates scores when new evaluations are published or the index is refitted. If the source has not changed, the previous score is retained with its actual source date.",
+sourceTitle:"Sources & methodology",sourceSub:"Public data, clear attribution, and original update dates.",
+licenseNote:"Epoch AI data is used under CC BY with attribution. Third-party datasets retain their own licenses.",
+footer:"An independently curated AI tools and model information platform.",lastCheck:"Last automatic check: ",updated:"Source updated: ",modelsFound:" models",rank:"#",heatTokens:"Tokens · last 7 days",heatNoData:"No popularity data yet. Add OPENROUTER_API_KEY to let the scheduled workflow fetch public OpenRouter traffic."
+}};
+let lang="zh",allModels=[],allHeat=[],dataObj=null;
+const $=id=>document.getElementById(id);
+function tr(k){return TEXT[lang][k]||k}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fmtDate(v){if(!v)return "—";const d=new Date(v);return Number.isNaN(d.getTime())?String(v):d.toLocaleString(lang==="zh"?"zh-CN":"en-US",{year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})}
+function fmtTokens(v){const n=Number(v||0);if(!Number.isFinite(n))return "—";if(n>=1e12)return (n/1e12).toFixed(2)+"T";if(n>=1e9)return (n/1e9).toFixed(2)+"B";if(n>=1e6)return (n/1e6).toFixed(2)+"M";if(n>=1e3)return (n/1e3).toFixed(1)+"K";return n.toLocaleString()}
+function applyLanguage(){
+ document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(TEXT[lang][k])el.textContent=TEXT[lang][k]});
+ $("search").placeholder=tr("search");
+ $("labFilter").options[0].text=tr("allLabs");
+ $("sortBy").options[0].text=tr("sortScore");$("sortBy").options[1].text=tr("sortName");
+ $("lang").textContent="EN / 中文";
+ renderRows();renderHeat();
+}
+function renderRows(){
+ const q=$("search").value.trim().toLowerCase(),lab=$("labFilter").value,sort=$("sortBy").value;
+ let rows=allModels.filter(m=>(!q||(`${m.model} ${m.lab||""}`).toLowerCase().includes(q))&&(!lab||m.lab===lab));
+ rows.sort((a,b)=>sort==="name"?String(a.model).localeCompare(String(b.model)):Number(b.eci)-Number(a.eci));
+ $("modelRows").innerHTML=rows.map((m,i)=>`<tr><td class="rank">${i+1}</td><td class="model">${esc(m.model)}</td><td class="lab">${esc(m.lab||"—")}</td><td class="score">${Number.isFinite(Number(m.eci))?Number(m.eci).toFixed(2):"—"}</td><td class="interval">${m.eci_ci_low!=null&&m.eci_ci_high!=null?`${Number(m.eci_ci_low).toFixed(2)} – ${Number(m.eci_ci_high).toFixed(2)}`:"—"}</td><td>${esc(m.benchmarks??"—")}</td><td>${esc(m.release_date||"—")}</td></tr>`).join("");
+ $("resultCount").textContent=`${rows.length}${tr("modelsFound")}`;
+ if(!rows.length){$("modelRows").innerHTML=`<tr><td colspan="7" class="empty">${allModels.length?tr("noMatch"):`<strong>${tr("noDataTitle")}</strong>${tr("noData")}`}</td></tr>`}
+}
+function renderHeat(){
+ const c=$("heatContent");
+ if(!allHeat.length){c.className="empty";c.innerHTML=`<strong>${tr("heatNotReadyTitle")}</strong>${esc(dataObj?.heat_error||tr("heatNotReady"))}`;return}
+ c.className="";c.innerHTML=`<div class="table-wrap"><table><thead><tr><th>#</th><th>${tr("thModel")}</th><th>${tr("heatTokens")}</th></tr></thead><tbody>${allHeat.map((m,i)=>`<tr><td class="rank">${i+1}</td><td class="model">${esc(m.model)}</td><td class="score">${fmtTokens(m.total_tokens)}</td></tr>`).join("")}</tbody></table></div><div class="muted" style="margin-top:10px">${esc(tr("updated"))}${esc(fmtDate(dataObj?.heat_as_of))} · Source: OpenRouter (openrouter.ai/rankings), as of ${esc(dataObj?.heat_as_of||"—")}. Licensed under CC BY 4.0.</div>`;
+}
+function updateMeta(){
+ $("modelCount").textContent=allModels.length?allModels.length.toLocaleString():"—";
+ $("sourceDate").textContent=dataObj?.source_updated_at||"—";
+ $("statusBadge").textContent=allModels.length?(lang==="zh"?"数据已同步":"Synced"):tr("waiting");
+ $("lastCheck").textContent=dataObj?.last_checked_at?tr("lastCheck")+fmtDate(dataObj.last_checked_at):tr("noData");
+}
+async function load(){
+ try{
+  const res=await fetch("/data/model-rankings.json?ts="+Date.now(),{cache:"no-store"});
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  dataObj=await res.json();allModels=Array.isArray(dataObj.models)?dataObj.models:[];allHeat=Array.isArray(dataObj.heat_models)?dataObj.heat_models:[];
+  const labs=[...new Set(allModels.map(m=>m.lab).filter(Boolean))].sort();
+  $("labFilter").innerHTML=`<option value="">${tr("allLabs")}</option>`+labs.map(l=>`<option value="${esc(l)}">${esc(l)}</option>`).join("");
+  updateMeta();renderRows();renderHeat();
+ }catch(e){
+  $("statusBadge").textContent="Data unavailable";
+  $("modelRows").innerHTML=`<tr><td colspan="7" class="empty">${esc(e.message)}</td></tr>`;
+  $("lastCheck").textContent="无法读取 data/model-rankings.json";
+ }
+}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
+ $("abilityPanel").classList.toggle("hidden",b.dataset.tab!=="ability");
+ $("heatPanel").classList.toggle("hidden",b.dataset.tab!=="heat");
+}));
+$("lang").addEventListener("click",()=>{lang=lang==="zh"?"en":"zh";applyLanguage()});
+$("search").addEventListener("input",renderRows);$("labFilter").addEventListener("change",renderRows);$("sortBy").addEventListener("change",renderRows);
+load();
+</script>
+</body>
+</html>

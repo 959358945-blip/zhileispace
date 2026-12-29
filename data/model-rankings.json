@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "awaiting_first_sync",
+  "provider": "Epoch AI",
+  "source_url": "https://epoch.ai/data/eci_scores.csv",
+  "source_page": "https://epoch.ai/eci",
+  "source_license": "CC BY",
+  "source_updated_at": null,
+  "last_checked_at": null,
+  "model_count": 0,
+  "models": [],
+  "heat_provider": "OpenRouter",
+  "heat_source_url": "https://openrouter.ai/rankings",
+  "heat_status": "not_configured",
+  "heat_enabled": false,
+  "heat_as_of": null,
+  "heat_period": null,
+  "heat_models": [],
+  "notes": [
+    "ECI is a composite capability estimate, not an absolute IQ score.",
+    "A scheduled check does not imply that the upstream benchmark data changed.",
+    "OpenRouter usage is a separate popularity signal, not a capability score."
+  ]
+}

@@ -49,12 +49,21 @@ def main():
     previous = history['snapshots'][-1] if history['snapshots'] else None
     previous_signature = [(m.get('model'), m.get('eci'), m.get('rank')) for m in (previous or {}).get('models', [])]
     current_signature = [(m['model'], m['eci'], m['rank']) for m in models]
-    is_new_snapshot = current_signature != previous_signature
+    ranking_changed = current_signature != previous_signature
+    previous_day = str((previous or {}).get('captured_at') or '')[:10]
+    current_day = now[:10]
+    # The workflow checks rankings every two hours. Archive at least one real
+    # snapshot per UTC day, even when ECI scores/ranks are unchanged. Also keep
+    # additional snapshots when the ranking genuinely changes during a day.
+    daily_due = previous is None or previous_day != current_day
+    should_archive = previous is None or ranking_changed or daily_due
     new_names = [m['model'] for m in models if not previous or m['model'] not in {p.get('model') for p in previous.get('models', [])}]
 
-    if is_new_snapshot:
+    if should_archive:
+        reason = 'initial' if previous is None else ('ranking_changed' if ranking_changed else 'daily')
         history['snapshots'].append({
             'captured_at': now,
+            'capture_reason': reason,
             'source_updated_at': current.get('source_updated_at'),
             'last_checked_at': current.get('last_checked_at'),
             'model_count': len(models),
@@ -63,9 +72,9 @@ def main():
         })
         # Keep the file compact while retaining a useful long-term trend window.
         history['snapshots'] = history['snapshots'][-1000:]
-        print(f"Archived changed snapshot: {len(models)} models; {len(new_names)} newly observed.")
+        print(f"Archived {reason} snapshot: {len(models)} models; {len(new_names)} newly observed.")
     else:
-        print('No score/rank changes since the previous snapshot; no duplicate snapshot added.')
+        print('Daily snapshot already exists and rankings are unchanged; no duplicate snapshot added.')
 
     history.update({
         'schema_version': 1,

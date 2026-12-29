@@ -15,7 +15,7 @@ header{position:sticky;top:0;background:#080d19df;backdrop-filter:blur(16px);bor
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav><a class="brand" href="/">AI <span>NAVIGATOR</span></a><div class="navright"><a href="/" data-t="tools">AI 工具</a><a href="/rankings/" data-t="ranking">模型榜单</a><a href="/compare/" data-t="compare">模型对比</a><button class="lang" id="lang">EN / 中文</button></div></nav></div></header>
+<header><div class="wrap"><nav><a class="brand" href="/">AI <span>NAVIGATOR</span></a><div class="navright"><a href="/" data-t="tools">AI 工具</a><a href="/rankings/" data-t="ranking">模型榜单</a><a href="/compare/" data-t="compare">模型对比</a><a href="/models/">模型详情</a><button class="lang" id="lang">EN / 中文</button></div></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">MODEL DISCOVERY · 13.0</div><h1><span class="shine" data-t="title">AI 模型智能推荐</span></h1><p data-t="intro">告诉我们你要完成什么任务，AI Navigator 将根据公开评测数据筛选可参考的模型，并解释推荐依据。</p></section>
 <section class="panel"><h2 data-t="choose">你准备用 AI 做什么？</h2><div class="muted" data-t="chooseSub">选择一个主要用途。推荐结果会标明使用的是专项评测还是综合能力参考。</div>
@@ -56,7 +56,7 @@ function render(){
  const s=Number(scoreFor(m)),rank=i+1,tag=isDomain()?t("domainTag"):t("overallTag");
  const reason=isDomain()?t("reasonDomain"):t("reasonOverall");
  const params=new URLSearchParams({models:m.model});
- return `<article class="card"><div class="rank">#${rank} · ${isDomain()?t("domainRank"):t("rank")}</div><h3>${esc(m.model)}</h3><div class="lab">${esc(m.lab||"—")}</div><div class="score">${s.toFixed(2)} <small>${t("score")}</small></div><span class="tag">${tag}</span><span class="tag">${esc(taskLabel)}</span><p class="reason">${reason}</p><div class="muted">${t("rank")}: #${m.rank??"—"} · ECI: ${Number(m.eci).toFixed(2)}</div><div class="actions"><a class="btn primary" href="/compare/?${params.toString()}">${t("compareBtn")}</a><a class="btn" href="/rankings/">${t("rankingBtn")}</a></div></article>`
+ return `<article class="card"><div class="rank">#${rank} · ${isDomain()?t("domainRank"):t("rank")}</div><h3><a href="/models/?model=${encodeURIComponent(m.model)}" style="color:inherit;text-decoration:underline;text-decoration-color:#45617f;text-underline-offset:3px">${esc(m.model)}</a></h3><div class="lab">${esc(m.lab||"—")}</div><div class="score">${s.toFixed(2)} <small>${t("score")}</small></div><span class="tag">${tag}</span><span class="tag">${esc(taskLabel)}</span><p class="reason">${reason}</p><div class="muted">${t("rank")}: #${m.rank??"—"} · ECI: ${Number(m.eci).toFixed(2)}</div><div class="actions"><a class="btn primary" href="/compare/?${params.toString()}">${t("compareBtn")}</a><a class="btn" href="/rankings/">${t("rankingBtn")}</a><a class="btn" href="/models/?model=${encodeURIComponent(m.model)}">详情 ↗</a></div></article>`
  }).join("");
 }
 async function load(){

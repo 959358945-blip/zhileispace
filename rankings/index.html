@@ -74,7 +74,7 @@ footer{padding:32px 0 42px;text-align:center;color:var(--muted);font-size:11px;l
 <div class="navright">
 <a href="/" data-i18n="toolsNav">AI 工具</a>
 <a href="/rankings/" data-i18n="rankNav">模型榜单</a>
-<a href="/compare/" data-i18n="compareNav">模型对比</a><a href="/recommend/">智能推荐</a>
+<a href="/compare/" data-i18n="compareNav">模型对比</a><a href="/recommend/">智能推荐</a><a href="/models/">模型详情</a>
 <button class="lang" id="lang">EN / 中文</button>
 </div>
 </nav></div></header>
@@ -198,7 +198,7 @@ function renderRows(){
  const q=$("search").value.trim().toLowerCase(),lab=$("labFilter").value,sort=$("sortBy").value;
  let rows=allModels.filter(m=>(!q||(`${m.model} ${m.lab||""}`).toLowerCase().includes(q))&&(!lab||m.lab===lab));
  rows.sort((a,b)=>sort==="name"?String(a.model).localeCompare(String(b.model)):Number(b.eci)-Number(a.eci));
- $("modelRows").innerHTML=rows.map((m,i)=>`<tr><td class="rank">${i+1}</td><td class="model">${esc(m.model)}</td><td class="lab">${esc(m.lab||"—")}</td><td class="score">${Number.isFinite(Number(m.eci))?Number(m.eci).toFixed(2):"—"}</td><td class="interval">${m.eci_ci_low!=null&&m.eci_ci_high!=null?`${Number(m.eci_ci_low).toFixed(2)} – ${Number(m.eci_ci_high).toFixed(2)}`:"—"}</td><td>${esc(m.benchmarks??"—")}</td><td>${esc(m.release_date||"—")}</td></tr>`).join("");
+ $("modelRows").innerHTML=rows.map((m,i)=>`<tr><td class="rank">${i+1}</td><td class="model"><a href="/models/?model=${encodeURIComponent(m.model)}" style="color:inherit;text-decoration:underline;text-decoration-color:#45617f;text-underline-offset:3px">${esc(m.model)}</a></td><td class="lab">${esc(m.lab||"—")}</td><td class="score">${Number.isFinite(Number(m.eci))?Number(m.eci).toFixed(2):"—"}</td><td class="interval">${m.eci_ci_low!=null&&m.eci_ci_high!=null?`${Number(m.eci_ci_low).toFixed(2)} – ${Number(m.eci_ci_high).toFixed(2)}`:"—"}</td><td>${esc(m.benchmarks??"—")}</td><td>${esc(m.release_date||"—")}</td></tr>`).join("");
  $("resultCount").textContent=`${rows.length}${tr("modelsFound")}`;
  if(!rows.length){$("modelRows").innerHTML=`<tr><td colspan="7" class="empty">${allModels.length?tr("noMatch"):`<strong>${tr("noDataTitle")}</strong>${tr("noData")}`}</td></tr>`}
 }

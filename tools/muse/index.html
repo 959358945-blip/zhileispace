@@ -1,10 +1,79 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Muse：功能介绍、适用场景与官网入口 | AI Navigator</title>
-<meta name="description" content="Muse - Meta 的个人 AI 助手，能聊天、做网站、写文案、生成图片视频，还能帮你处理日常任务。 了解主要用途、适合场景，并访问官方网站。">
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muse AI 使用指南：图片生成、视频创作与提示词教程 | AI Navigator</title>
+<meta name="description" content="Muse AI 实用指南：了解 Meta Muse Image 2 与 Muse Video 2 的图片创作、视频生成、角色一致性、多场景叙事和可复制提示词。">
 <meta name="theme-color" content="#080d19"><link rel="canonical" href="https://zhilei.is-a.dev/tools/muse/">
-<style>:root{--bg:#080d19;--line:#263651;--txt:#edf4ff;--muted:#9baac2;--cyan:#65e7ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b3260 0,transparent 48%),var(--bg);color:var(--txt);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.wrap{max-width:900px;width:calc(100% - 36px);margin:auto}header{border-bottom:1px solid var(--line);background:#080d19df}nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;font-size:19px}.brand span,.back{color:var(--cyan)}.hero{padding:76px 0 40px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px}.title{display:flex;gap:18px;align-items:center;margin:20px 0}.logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(145deg,#203552,#121e34);border:1px solid #ffffff18;display:grid;place-items:center;overflow:hidden;box-shadow:0 12px 35px #0005}.title h1{font-size:clamp(32px,6vw,52px);margin:0}.tag{display:inline-block;border:1px solid #65e7ff55;color:#9cecff;border-radius:20px;padding:6px 12px;font-size:12px}p{color:var(--muted);line-height:1.9}.panel{position:relative;overflow:hidden;padding:28px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#14213a,#0d1628);margin:18px 0}.panel h2{font-size:18px;margin:0 0 10px}.cta{display:inline-block;margin-top:20px;padding:13px 19px;border-radius:10px;background:linear-gradient(100deg,var(--cyan),#9b9cff);color:#07111d;font-weight:750}footer{border-top:1px solid var(--line);margin-top:55px;padding:24px 0;text-align:center;color:var(--muted);font-size:12px}</style></head><body>
+<meta property="og:type" content="article"><meta property="og:title" content="Muse AI 实用使用指南 | AI Navigator"><meta property="og:description" content="从创意构思到图片与视频生成，了解 Muse 的工作流、提示词和使用边界。"><meta property="og:url" content="https://zhilei.is-a.dev/tools/muse/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Muse AI 实用使用指南","description":"Meta Muse 图片与视频创作的功能介绍、提示词示例、新手教程和常见问题。","url":"https://zhilei.is-a.dev/tools/muse/","isPartOf":{"@type":"WebSite","name":"AI Navigator","url":"https://zhilei.is-a.dev"}}</script>
+<style>
+:root{--bg:#080d19;--line:#263651;--txt:#edf4ff;--muted:#a7b6cc;--cyan:#65e7ff;--violet:#a58bff;--panel:#111d31}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b3260 0,transparent 48%),var(--bg);color:var(--txt);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.wrap{max-width:960px;width:calc(100% - 36px);margin:auto}header{border-bottom:1px solid var(--line);background:#080d19e8}nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:850;font-size:19px}.brand span,.back{color:var(--cyan)}.hero{padding:56px 0 28px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px}.title{display:flex;gap:18px;align-items:center;margin:18px 0}.logo{width:64px;height:64px;flex:0 0 64px;border-radius:18px;background:linear-gradient(145deg,#203552,#121e34);border:1px solid #ffffff18;display:grid;place-items:center;overflow:hidden;box-shadow:0 12px 35px #0005}.logo img{width:38px;height:38px;object-fit:contain}.title h1{font-size:clamp(32px,6vw,50px);margin:0 0 8px}.tag{display:inline-block;border:1px solid #65e7ff55;color:#9cecff;border-radius:20px;padding:6px 12px;font-size:12px}.lead{font-size:18px;line-height:1.85;color:#d3e0f2;max-width:850px}p,li{color:var(--muted);line-height:1.85}.cta,.fav-detail{display:inline-block;margin:14px 10px 0 0;padding:12px 17px;border-radius:10px;font-weight:750;cursor:pointer}.cta{background:linear-gradient(100deg,var(--cyan),#9b9cff);color:#07111d;border:0}.fav-detail{border:1px solid #405675;background:#111d31;color:#b8c8df}.fav-detail.saved{border-color:#65e7ff99;color:#65e7ff;background:#65e7ff12}.toc{display:flex;flex-wrap:wrap;gap:9px;margin:8px 0 22px}.toc a{font-size:13px;color:#b9d6ed;border:1px solid #304665;border-radius:999px;padding:7px 11px}.panel{padding:25px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#14213a,#0d1628);margin:17px 0}.panel h2{font-size:20px;margin:0 0 13px}.panel h3{font-size:16px;margin:0 0 8px;color:#e5f2ff}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tip{padding:18px;border-radius:13px;background:#0c1729;border:1px solid #2b405d}.tip strong{color:#e8f5ff}.tip p:last-child{margin-bottom:0}.kicker{color:var(--cyan);font-size:12px;font-weight:750;letter-spacing:.5px}.prompt{background:#091323;border:1px solid #304665;border-radius:13px;padding:17px;margin:12px 0}.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.copy{border:1px solid #45617f;background:#14243a;color:#bfefff;border-radius:8px;padding:8px 11px;cursor:pointer}.prompt pre{white-space:pre-wrap;word-break:break-word;color:#c4d5e9;font:14px/1.8 inherit;margin:12px 0 0}.note{font-size:13px;color:#8fa6c2}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}th,td{text-align:left;padding:13px;border-bottom:1px solid #2b405d;vertical-align:top;color:var(--muted);line-height:1.7}th{color:#e7f3ff;background:#0c1729}td:first-child{color:#e7f3ff;font-weight:700}.step{display:flex;gap:14px;margin:16px 0}.num{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;background:#17334a;color:var(--cyan);font-weight:800}.faq{border-top:1px solid #2b405d;padding:14px 0}.faq:first-of-type{border-top:0}.faq h3{font-size:15px;margin:0 0 6px}.faq p{margin:0}.related{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.related a{padding:15px;border:1px solid #304665;border-radius:13px;background:#101b2d}.related a:hover{border-color:var(--cyan)}.related small{display:block;color:var(--muted);margin-top:5px}footer{border-top:1px solid var(--line);margin-top:45px;padding:25px 0;text-align:center;color:var(--muted);font-size:12px}@media(max-width:680px){.grid2,.related{grid-template-columns:1fr}.hero{padding-top:40px}nav{align-items:flex-start;padding:17px 0;flex-direction:column}.panel{padding:19px}.prompt-head{align-items:flex-start;flex-direction:column}}
+</style></head><body>
 <header><div class="wrap"><nav><a class="brand" href="/">AI <span>NAVIGATOR</span></a><a class="back" href="/">← 返回 AI 工具目录</a></nav></div></header>
-<main class="wrap"><section class="hero"><div class="eyebrow">AI TOOL PROFILE · AI NAVIGATOR</div><div class="title"><div class="logo"><img src="https://www.google.com/s2/favicons?domain=muse.ai&amp;sz=128" alt="Muse logo" width="36" height="36" style="object-fit:contain" onerror="this.style.display='none'"></div><div><h1>Muse</h1><span class="tag">AI 助手 / AI Assistant</span></div></div>
-<p>Meta 的个人 AI 助手：能聊天陪伴，也能动手做事——建网站、写文案、做视频、查资料、管日程，像一位随叫随到的搭档。</p><p>A personal AI assistant by Meta that can chat, build websites, create content and help with everyday tasks.</p><a class="cta" href="https://muse.ai/" target="_blank" rel="noopener noreferrer">访问 Muse 官方网站 ↗</a></section>
-<section class="panel"><h2>适合用途 / Best for</h2><p>日常助手、网站搭建、内容创作、图片与视频生成</p></section><section class="panel"><h2>使用提示 / Before you use it</h2><p>产品功能、价格、免费额度与可用地区可能变化。请以产品官方网站公布的信息为准。AI Navigator 为独立整理的工具导航目录，与所列产品及品牌无隶属关系。</p><p>Features, pricing, free tiers and regional availability may change. Check the official website for current information. AI Navigator is an independent directory and is not affiliated with listed products or brands.</p></section></main>
-<footer><div class="wrap">© 2026 AI Navigator · Discover. Create. Navigate.</div></footer></body></html>
+<main class="wrap"><section class="hero"><div class="eyebrow">PRACTICAL AI GUIDE · AI NAVIGATOR</div><div class="title"><div class="logo"><img src="https://www.google.com/s2/favicons?domain=muse.ai&amp;sz=128" alt="Muse 图标" onerror="this.style.display='none'"></div><div><h1>Muse</h1><span class="tag">AI 图片与视频创作 · 实用指南</span></div></div>
+<p class="lead">Muse 是 Meta 推出的创意 AI 助手。它将图像生成与编辑、视频创作和多轮对话式修改结合起来，适合把一个简单想法逐步发展成视觉内容。本指南重点介绍 Muse Image 2 与 Muse Video 2 的创作工作流，并提供适合短视频创作者的提示词模板。</p><p>Turn an idea into visual stories with image creation, video generation and iterative creative direction.</p><a class="cta" href="https://muse.ai/" target="_blank" rel="noopener noreferrer">访问 Muse 官方网站 ↗</a><button class="fav-detail" id="favoriteBtn" type="button">♡ 收藏此工具</button></section>
+<nav class="toc" aria-label="页面目录"><a href="#what">认识 Muse</a><a href="#features">核心能力</a><a href="#cases">创作场景</a><a href="#prompts">提示词模板</a><a href="#steps">新手教程</a><a href="#compare">工具对比</a><a href="#limits">优点与边界</a><a href="#faq">常见问题</a></nav>
+<section class="panel" id="what"><h2>一、Muse 是什么？</h2><p>Muse 是 Meta 的 AI 创作助手，围绕对话式创作展开：你描述目标、查看生成结果，再继续提出修改意见。Meta 在 2026 年 12 月推出 Muse Image 2 与 Muse Video 2，强化了图像生成和编辑、视频片段生成、声音同步以及多场景故事创作能力。</p><p>它与单一功能的“输入一句话、生成一张图”工具不同，更强调连续协作：先确定创意方向，再逐步调整画面、角色、镜头和声音。实际功能是否开放、生成额度和可用模型可能因账户、地区及产品版本而不同，请以 Muse 页面中的账户显示为准。</p></section>
+<section class="panel" id="features"><h2>二、Muse 的核心创作能力</h2><div class="grid2">
+<div class="tip"><div class="kicker">IMAGE · 图像生成与编辑</div><h3>Muse Image 2</h3><p>用于创建肖像、产品图、海报、场景和插画，也可以围绕已有图像继续提出修改要求。适合先确定人物、服装、构图和整体视觉风格，再进入视频创作。</p></div>
+<div class="tip"><div class="kicker">VIDEO · 视频生成</div><h3>Muse Video 2</h3><p>根据创意描述生成视频片段，并支持与画面同步的对白、音效等音频表达。适合短视频、情节片段和视觉化故事。</p></div>
+<div class="tip"><div class="kicker">STORY · 多场景叙事</div><h3>从单个片段扩展为故事</h3><p>可以把一个请求拆成多个场景并组合成更长的叙事；也可以延续已有片段，让后续画面承接前段的动作、光线和声音。</p></div>
+<div class="tip"><div class="kicker">CONTROL · 迭代修改</div><h3>围绕关键画面继续调整</h3><p>可针对画面中的具体时刻提出修改，例如调整光线、镜头景别或某个场景元素。使用参考图像或视频，有助于明确希望保持的角色和风格。</p></div>
+</div><p class="note">说明：以上按 Meta 已公开的 Muse Image 2 / Muse Video 2 产品介绍整理；不同账户的功能入口与开放范围可能不同。</p></section>
+<section class="panel" id="cases"><h2>三、四个适合创作者尝试的场景</h2><div class="grid2">
+<div class="tip"><div class="kicker">场景 01 · AI 人像内容</div><h3>制作统一风格的人物视觉</h3><p><b>输入：</b>人物设定、服装、环境、光线和画面比例。</p><p><b>工作流：</b>先确定人物视觉，再围绕同一角色设计不同场景或镜头。</p><p><b>检查：</b>留意人物细节、手部、服饰纹理和不同镜头间的一致性。</p></div>
+<div class="tip"><div class="kicker">场景 02 · 短视频与 Reels</div><h3>把一个创意变成竖屏短片</h3><p><b>输入：</b>主题、目标平台、情绪氛围、动作和声音设想。</p><p><b>工作流：</b>先生成核心片段，再针对节奏、镜头和音效逐轮修改。</p><p><b>检查：</b>确认画面比例、主体位置和声音是否适合移动端观看。</p></div>
+<div class="tip"><div class="kicker">场景 03 · 产品展示</div><h3>为商品构思视觉广告</h3><p><b>输入：</b>产品外观、使用环境、品牌调性和希望传达的卖点。</p><p><b>工作流：</b>先建立干净的产品视觉，再设计使用场景和镜头变化。</p><p><b>检查：</b>商品形状、商标和文字细节必须人工核对。</p></div>
+<div class="tip"><div class="kicker">场景 04 · 多镜头故事</div><h3>让角色出现在连续场景中</h3><p><b>输入：</b>角色设定、故事梗概、场景顺序和每段动作。</p><p><b>工作流：</b>先写分镜，再逐段生成，并用参考素材帮助保持风格。</p><p><b>检查：</b>人物身份、服装、场景方向和叙事逻辑是否连贯。</p></div>
+</div></section>
+<section class="panel" id="prompts"><h2>四、可复制的 Muse 提示词模板</h2><p>提示词建议写清楚主体、动作、场景、镜头、光线、声音和画面比例。先生成一个清晰版本，再逐项修改，通常比一次塞入大量互相冲突的要求更容易控制。</p>
+<div class="prompt"><div class="prompt-head"><h3>模板 A：写实人物动态短片</h3><button class="copy" data-copy="请创作一段写实风格的竖屏短视频。主体：【人物外观与服装设定】。场景：【地点与时间】。动作：【一个清晰、连续的动作】。镜头：中景缓慢推进，人物始终处于画面主体位置。光线：自然柔和，皮肤与衣物保留真实质感。氛围：【情绪与色调】。声音：与场景匹配的环境声，不要添加未经要求的对白。画面比例 9:16。请优先保持人物外观、服装和场景连续，不要出现字幕、水印或多余人物。">复制提示词</button></div><pre>请创作一段写实风格的竖屏短视频。
+主体：【人物外观与服装设定】。场景：【地点与时间】。
+动作：【一个清晰、连续的动作】。
+镜头：中景缓慢推进，人物始终处于画面主体位置。
+光线：自然柔和，皮肤与衣物保留真实质感。
+氛围：【情绪与色调】。
+声音：与场景匹配的环境声，不要添加未经要求的对白。
+画面比例 9:16。请优先保持人物外观、服装和场景连续，不要出现字幕、水印或多余人物。</pre></div>
+<div class="prompt"><div class="prompt-head"><h3>模板 B：产品氛围广告</h3><button class="copy" data-copy="为【产品名称与外观】创作一段高级感产品短片。环境：【场景】。先用特写展示产品材质与关键细节，再切换到展示整体的中景，最后以干净的英雄镜头结束。摄影风格：商业广告摄影，克制的镜头运动，真实反射与自然阴影。色彩：【品牌主色】。声音：轻柔、现代的背景音乐与少量环境音。不要改动产品结构、商标和包装文字；若无法准确呈现文字，请保持包装干净，不要生成伪文字。">复制提示词</button></div><pre>为【产品名称与外观】创作一段高级感产品短片。
+环境：【场景】。先用特写展示产品材质与关键细节，
+再切换到展示整体的中景，最后以干净的英雄镜头结束。
+摄影风格：商业广告摄影，克制的镜头运动，真实反射与自然阴影。
+色彩：【品牌主色】。声音：轻柔、现代的背景音乐与少量环境音。
+不要改动产品结构、商标和包装文字；若无法准确呈现文字，请保持包装干净，不要生成伪文字。</pre></div>
+<div class="prompt"><div class="prompt-head"><h3>模板 C：多场景连续故事</h3><button class="copy" data-copy="请把以下故事构思制作成一个由多个短场景组成的视频：【故事梗概】。主角设定：【外观、服装、年龄段等非敏感虚构设定】。整体视觉风格：【风格】。请先给出 4 个场景的分镜表，每个场景写明地点、动作、镜头、光线和声音；确保角色外观、服装和色彩风格保持一致。先展示分镜让我确认，再开始生成。场景之间保持动作和叙事衔接，不要擅自增加新角色或改变故事结局。">复制提示词</button></div><pre>请把以下故事构思制作成一个由多个短场景组成的视频：【故事梗概】。
+主角设定：【外观、服装、年龄段等非敏感虚构设定】。
+整体视觉风格：【风格】。
+请先给出 4 个场景的分镜表，每个场景写明地点、动作、镜头、光线和声音；
+确保角色外观、服装和色彩风格保持一致。
+先展示分镜让我确认，再开始生成。
+场景之间保持动作和叙事衔接，不要擅自增加新角色或改变故事结局。</pre></div>
+<p class="note">提示：模板是创作起点，不保证每次生成完全一致。若账户支持参考素材，可提供你有权使用的图片或视频，并说明哪些元素需要保持。</p></section>
+<section class="panel" id="steps"><h2>五、新手上手：五步完成第一次创作</h2>
+<div class="step"><span class="num">1</span><div><h3>打开 Muse 并确认可用功能</h3><p>进入 <a href="https://muse.ai/" target="_blank" rel="noopener">muse.ai</a>，使用页面支持的账户方式登录。检查你的账户是否已开放图像和视频创作入口。</p></div></div>
+<div class="step"><span class="num">2</span><div><h3>先把想法写成简短创作简报</h3><p>明确主体、场景、动作、风格、镜头、声音和画面比例。先做一个目标清楚的小片段。</p></div></div>
+<div class="step"><span class="num">3</span><div><h3>先定视觉，再做动态内容</h3><p>如果需要固定人物或产品外观，可以先准备清晰的设定或参考素材，再进入视频创作。</p></div></div>
+<div class="step"><span class="num">4</span><div><h3>逐项修改生成结果</h3><p>一次只调整一两个因素，例如镜头、光线或动作。对多场景内容，先确认分镜和角色设定。</p></div></div>
+<div class="step"><span class="num">5</span><div><h3>检查后再发布</h3><p>检查画面瑕疵、人物一致性、声音同步、版权和平台标识要求。涉及真人肖像时，应取得必要授权。</p></div></div>
+</section>
+<section class="panel" id="compare"><h2>六、Muse、可灵与 Runway 怎么选？</h2><p>下面是产品工作流层面的选择参考，不是统一条件下的画质或性能排名。具体能力、价格和开放范围会随版本变化。</p><div class="table-wrap"><table><thead><tr><th>工具</th><th>可以优先尝试的任务</th><th>选择时重点观察</th><th>目录入口</th></tr></thead><tbody>
+<tr><td>Muse</td><td>对话式图像创作、视频生成、声音与多场景故事工作流</td><td>账户是否开放所需模型；多轮修改是否符合你的创作习惯</td><td><strong>当前页面</strong></td></tr>
+<tr><td>可灵 AI</td><td>视频生成与短片动态创作</td><td>动作表现、镜头控制、生成额度与导出规格</td><td><a href="/tools/kling-ai/">了解可灵 ↗</a></td></tr>
+<tr><td>Runway</td><td>生成式视频与更完整的视觉制作流程</td><td>编辑控制、素材管理、团队工作流和套餐限制</td><td><a href="/tools/runway/">了解 Runway ↗</a></td></tr>
+<tr><td>Vidu</td><td>创意视频与参考素材驱动的生成任务</td><td>角色与主体一致性、镜头效果和实际可用额度</td><td><a href="/tools/vidu/">了解 Vidu ↗</a></td></tr>
+</tbody></table></div><p>建议用同一个短脚本分别测试，比较生成结果、修改成本、稳定性、可用额度和最终导出质量。</p></section>
+<section class="panel" id="limits"><h2>七、优点、限制与使用边界</h2><div class="grid2"><div class="tip"><h3>值得尝试的地方</h3><ul><li>对话式工作流便于连续完善创意。</li><li>图像与视频能力可以衔接视觉构思。</li><li>多场景故事和声音同步拓展了表达方式。</li><li>可以围绕具体画面提出修改要求。</li></ul></div><div class="tip"><h3>需要留意的地方</h3><ul><li>功能开放范围、额度和价格可能因账户与地区不同。</li><li>复杂动作、快速运动和音画同步仍可能出现瑕疵。</li><li>人物细节、手部、文字和品牌标识需要人工检查。</li><li>使用真人肖像、音乐和素材前应确认授权及平台规则。</li></ul></div></div></section>
+<section class="panel" id="faq"><h2>八、常见问题 FAQ</h2>
+<div class="faq"><h3>1. Muse 是 Meta 的产品吗？</h3><p>本页介绍的是 Meta 的 Muse 创作助手及其 Muse Image、Muse Video 模型。请通过官方入口核对产品信息，避免与其他同名服务混淆。</p></div>
+<div class="faq"><h3>2. Muse 可以生成 AI 图片吗？</h3><p>Meta 已介绍 Muse Image 2 的图像生成与编辑能力，可用于肖像、产品、海报、场景和插画等创作。具体入口以你的账户为准。</p></div>
+<div class="faq"><h3>3. Muse 可以生成带声音的视频吗？</h3><p>Meta 对 Muse Video 2 的介绍包含与画面同步的对白和音效等音频能力。实际生成效果仍需检查，尤其是快速动作和音画同步。</p></div>
+<div class="faq"><h3>4. 能不能制作多个连续场景？</h3><p>官方介绍了多场景故事创作和延续片段的工作流。建议先准备分镜、角色设定和统一风格说明，再逐段检查衔接。</p></div>
+<div class="faq"><h3>5. Muse 是免费的吗？</h3><p>可用额度、订阅方案和功能权限可能变化，也可能因地区和账户不同。请以 Muse 官方网站中显示的最新方案为准。</p></div>
+<div class="faq"><h3>6. 为什么我的账户没有视频生成入口？</h3><p>新模型和功能可能分批开放，且不同地区、账户类型的可用情况可能不同。请查看官方公告和账户内的功能说明。</p></div>
+<div class="faq"><h3>7. 可以用 Muse 制作商业内容吗？</h3><p>请先核对当前服务条款、素材授权、人物肖像权、音乐版权及发布平台规则。不要仅凭生成成功就认定拥有全部商业使用权。</p></div>
+</section>
+<section class="panel"><h2>继续探索相关 AI 工具</h2><div class="related"><a href="/tools/kling-ai/"><strong>可灵 AI</strong><small>视频生成与动态创作</small></a><a href="/tools/runway/"><strong>Runway</strong><small>生成式视频工作流</small></a><a href="/tools/vidu/"><strong>Vidu</strong><small>AI 视频创作</small></a></div></section>
+<footer>AI Navigator · 独立 AI 工具导航与使用指南。产品功能、价格和可用地区可能变化，请以官方信息为准。</footer></main>
+<script>
+const KEY="ai-navigator-favorites-v1",name="Muse";const btn=document.getElementById("favoriteBtn");function read(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}function paint(){const yes=read().includes(name);btn.classList.toggle("saved",yes);btn.textContent=yes?"♥ 已收藏":"♡ 收藏此工具"}btn.addEventListener("click",()=>{let a=read();a=a.includes(name)?a.filter(x=>x!==name):a.concat(name);localStorage.setItem(KEY,JSON.stringify(a));paint()});paint();document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="已复制 ✓"}catch(e){b.textContent="复制失败，请手动选择文本"}setTimeout(()=>b.textContent="复制提示词",1800)}));
+</script></body></html>

@@ -1,9 +1,4 @@
-/* Topography background from React Bits (https://reactbits.dev/backgrounds/topography)
-   Free library, MIT + Commons Clause. Adapted from the React component to plain JS
-   for this static site; shader/effect code unchanged in substance. */
-(() => {
-'use strict';
-
+(function(){
 const FOV = 0.32;
 const ORBIT = 9;
 const NEAR = 0.05;
@@ -667,55 +662,16 @@ const viewProjection = ({ eye, f, r, u }, aspect, out) => {
   return out;
 };
 
-const initTopography = (container, canvas, opts = {}) => {
-  const {
-    color = '#4f7cff', lineCount = 22, lineWidth = 1.2, majorLines = true,
-    elevation = 1, foreground = 0.2, scale = 1, detail = 0.35, tilt = 32,
-    speed = 0.25, direction = 'forward', morph = 0.2, glow = 0.6,
-    depthOfField = 0.4, fog = 0.35, brightness = 1, opacity = 1,
-    mouseInteraction = true, hoverEffect = 'lift', mouseRadius = 1,
-    mouseStrength = 0.6, trail = 0.3, parallax = 0.5, clickEffect = 'pulse',
-    markers = 'none', glitch = 0, intro = true, lightMode = false, dpr
-  } = opts;
-  const wakeRef = { current: null };
-  const releaseRef = { current: 0 };
-  let generation = 0;
-  const setGeneration = fn => { generation = fn(generation); cleanup?.(); cleanup = run(); };
-  const settings = {
-    color,
-    lineCount: clamp(lineCount, 2, 80),
-    lineWidth: Math.max(0.2, lineWidth),
-    majorLines,
-    elevation: clamp(elevation, 0, 3),
-    foreground: clamp(foreground, 0, 1),
-    scale: clamp(scale, 0.2, 5),
-    detail: clamp(detail, 0, 1),
-    tilt: clamp(tilt, 12, 90),
-    speed,
-    direction: DIRECTIONS[direction] ?? DIRECTIONS.forward,
-    morph: Math.max(0, morph),
-    glow: Math.max(0, glow),
-    depthOfField: clamp(depthOfField, 0, 1),
-    fog: clamp(fog, 0, 1),
-    brightness: Math.max(0, brightness),
-    opacity: clamp(opacity, 0, 1),
-    mouseInteraction,
-    hoverEffect: HOVER_EFFECTS.includes(hoverEffect) ? hoverEffect : 'lift',
-    mouseRadius: Math.max(0.1, mouseRadius),
-    mouseStrength: Math.max(0, mouseStrength),
-    trail: clamp(trail, 0, 1),
-    parallax: clamp(parallax, 0, 1),
-    clickEffect,
-    markers: MARKER_STYLES[markers] ?? -1,
-    glitch: clamp(glitch, 0, 1),
-    intro,
-    lightMode,
-    dpr
-  };
-  const settingsRef = { current: settings };
 
-  const run = () => {
-    const ratio = Math.min(settingsRef.current.dpr || window.devicePixelRatio || 1, 2);
+function init(){
+const container=document.getElementById('topography-bg');
+if(!container) return;
+const canvas=document.createElement('canvas');canvas.className='topography-canvas';canvas.setAttribute('aria-hidden','true');container.appendChild(canvas);
+const settings={color:'#58e6ff',lineCount:22,lineWidth:1.2,majorLines:true,elevation:1,foreground:0.2,scale:1,detail:0.35,tilt:32,speed:0.25,direction:DIRECTIONS.forward,morph:0.2,glow:0.6,depthOfField:0.4,fog:0.35,brightness:1,opacity:0.55,mouseInteraction:true,hoverEffect:'lift',mouseRadius:1,mouseStrength:0.6,trail:0.3,parallax:0.5,clickEffect:'pulse',markers:-1,glitch:0,intro:true,lightMode:false,dpr:undefined};
+
+    
+    
+    const ratio = Math.min(settings.dpr || window.devicePixelRatio || 1, 2);
     const gl = canvas?.getContext('webgl2', {
       alpha: true,
       premultipliedAlpha: true,
@@ -725,8 +681,8 @@ const initTopography = (container, canvas, opts = {}) => {
       powerPreference: 'high-performance'
     });
     if (!container || !canvas || !gl) return undefined;
-    cancelAnimationFrame(releaseRef.current);
-    releaseRef.current = 0;
+    
+    
 
     const parallel = gl.getExtension('KHR_parallel_shader_compile');
     const floatTargets = !!gl.getExtension('EXT_color_buffer_float');
@@ -758,7 +714,7 @@ const initTopography = (container, canvas, opts = {}) => {
     }
 
     const onContextLost = event => event.preventDefault();
-    const onContextRestored = () => setGeneration(value => value + 1);
+    const onContextRestored = () => {};
     canvas.addEventListener('webglcontextlost', onContextLost);
     canvas.addEventListener('webglcontextrestored', onContextRestored);
 
@@ -853,7 +809,7 @@ const initTopography = (container, canvas, opts = {}) => {
     const pointer = { x: 0, y: 0, inside: false };
     const view = { width: 1, height: 1, ratio: 1, cell: 0.05, cellKey: '' };
     const state = {
-      intro: settingsRef.current.intro && !reduce ? 0 : 1,
+      intro: settings.intro && !reduce ? 0 : 1,
       rise: 1,
       travelX: 0,
       travelZ: 0,
@@ -871,9 +827,9 @@ const initTopography = (container, canvas, opts = {}) => {
       level: 0,
       trace: 0,
       clock: 0,
-      tilt: settingsRef.current.tilt,
-      elevation: settingsRef.current.elevation,
-      scale: settingsRef.current.scale
+      tilt: settings.tilt,
+      elevation: settings.elevation,
+      scale: settings.scale
     };
     state.rise = smoother(state.intro);
     let raf = 0;
@@ -1000,7 +956,7 @@ const initTopography = (container, canvas, opts = {}) => {
 
     const render = () => {
       if (!ready) return;
-      const s = settingsRef.current;
+      const s = settings;
       const cam = camera();
       viewProjection(cam, view.width / view.height, matrix);
 
@@ -1261,10 +1217,10 @@ const initTopography = (container, canvas, opts = {}) => {
       return true;
     };
 
-    let sizedDpr = settingsRef.current.dpr;
+    let sizedDpr = settings.dpr;
 
     const resize = () => {
-      const s = settingsRef.current;
+      const s = settings;
       sizedDpr = s.dpr;
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
@@ -1298,7 +1254,7 @@ const initTopography = (container, canvas, opts = {}) => {
         ready = true;
         render();
       }
-      const s = settingsRef.current;
+      const s = settings;
       if (s.dpr !== sizedDpr) resize();
       const dt = last ? clamp((now - last) / 1000, 0, 1 / 20) : 1 / 60;
       last = now;
@@ -1434,7 +1390,7 @@ const initTopography = (container, canvas, opts = {}) => {
     };
 
     const onPointerDown = event => {
-      const s = settingsRef.current;
+      const s = settings;
       const { x, y, inside } = locate(event);
       if (!inside) return;
       pointer.x = x;
@@ -1495,7 +1451,7 @@ const initTopography = (container, canvas, opts = {}) => {
       if (disposed) return;
       disposed = true;
       cancelAnimationFrame(raf);
-      wakeRef.current = null;
+      
       resizeObserver.disconnect();
       intersection.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
@@ -1524,31 +1480,18 @@ const initTopography = (container, canvas, opts = {}) => {
     };
 
     resize();
-    wakeRef.current = wake;
+    
 
     return () => {
       dispose();
       const free = () => {
-        releaseRef.current = 0;
+        
         if (!canvas.isConnected && !gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
       };
       if (canvas.isConnected) releaseRef.current = requestAnimationFrame(free);
       else free();
     };
-  };
-  let cleanup = run();
-  return () => cleanup?.();
-};
 
-  const container = document.getElementById('topography-bg');
-  if (!container) return;
-  const canvas = container.querySelector('canvas');
-  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  initTopography(container, canvas, dark ? {
-    color: '#6f9bff', opacity: 0.85, glow: 0.55, lightMode: false,
-    lineCount: 22, speed: 0.25, mouseInteraction: true, clickEffect: 'pulse'
-  } : {
-    color: '#3556c9', opacity: 0.5, glow: 0.25, lightMode: true,
-    lineCount: 22, speed: 0.25, mouseInteraction: true, clickEffect: 'pulse'
-  });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

@@ -31,11 +31,14 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python scripts/update_model_rankings.py
 
-      - name: Commit updated ranking data
+      - name: Archive ranking history when data changes
+        run: python scripts/archive_model_history.py
+
+      - name: Commit updated ranking and history data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/model-rankings.json
+          git add data/model-rankings.json data/model-history.json
           if git diff --cached --quiet; then
             echo "No ranking data changes to commit."
           else

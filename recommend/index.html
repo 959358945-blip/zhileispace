@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AI Navigator 智能推荐：根据公开模型评测数据，帮助发现适合不同任务的 AI 模型。">
+<meta name="theme-color" content="#080d19"><link rel="canonical" href="https://zhilei.is-a.dev/recommend/">
+<title>AI 模型智能推荐 — AI Navigator</title>
+<style>
+:root{--bg:#080d19;--panel:#111c30;--line:#263651;--txt:#edf4ff;--muted:#9baac2;--cyan:#65e7ff;--violet:#a58bff;--green:#73e2b3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b3260 0,transparent 48%),var(--bg);color:var(--txt);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.wrap{max-width:1160px;width:calc(100% - 40px);margin:auto}
+header{position:sticky;top:0;background:#080d19df;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);z-index:5}nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{font-size:20px;font-weight:850}.brand span{color:var(--cyan)}.navright{display:flex;align-items:center;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px}.navright a:hover{color:var(--cyan)}
+.lang,.btn,.task{cursor:pointer;border:1px solid var(--line);background:#111c30;color:var(--txt);border-radius:11px;padding:11px 14px}.hero{text-align:center;padding:66px 0 30px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:800}h1{font-size:clamp(34px,6vw,56px);letter-spacing:-1.5px;margin:15px 0 12px}.shine{background:linear-gradient(90deg,#fff,#76eaff,#ac91ff);color:transparent;background-clip:text}.hero p{max-width:760px;margin:auto;color:var(--muted);font-size:14px;line-height:1.8}
+.panel{border:1px solid var(--line);border-radius:18px;background:#0e1728cc;padding:22px;margin-bottom:22px;box-shadow:0 18px 55px #0002}.panel h2{font-size:19px;margin:0 0 7px}.muted{color:var(--muted);font-size:12px;line-height:1.8}.tasks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.task{text-align:left;min-height:76px;transition:.18s}.task strong{display:block;font-size:14px;margin-bottom:5px}.task span{color:var(--muted);font-size:11px}.task.active,.task:hover{border-color:var(--cyan);background:linear-gradient(130deg,#17304a,#171d3b);box-shadow:0 0 0 1px #65e7ff22 inset}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}.search{flex:1;min-width:200px;border:1px solid var(--line);background:#0b1424;color:var(--txt);border-radius:10px;padding:12px}.select{border:1px solid var(--line);background:#111c30;color:var(--txt);border-radius:10px;padding:12px}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.card{border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#14243a,#0e1728);padding:17px;min-width:0}.rank{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1px}.card h3{font-size:16px;overflow-wrap:anywhere;margin:9px 0 5px}.lab{font-size:11px;color:var(--muted);min-height:18px}.score{font-size:25px;font-weight:850;margin:14px 0 4px}.score small{font-size:11px;color:var(--muted);font-weight:500}.reason{font-size:12px;line-height:1.75;color:#c7d5e9;margin:12px 0;min-height:62px}.tag{display:inline-block;border:1px solid #365071;border-radius:20px;padding:5px 8px;color:#b9d5f5;font-size:10px;margin:2px 4px 2px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{font-size:12px}.btn.primary{background:linear-gradient(100deg,var(--cyan),#a58bff);color:#07111d;border:0;font-weight:800}.empty{border:1px dashed var(--line);border-radius:13px;padding:30px;text-align:center;color:var(--muted);line-height:1.8}.note{border:1px solid var(--line);background:#111c30;border-radius:12px;padding:14px;color:var(--muted);font-size:11px;line-height:1.8;margin-top:14px}footer{padding:28px 0 38px;text-align:center;color:var(--muted);font-size:11px}
+@media(max-width:760px){.tasks{grid-template-columns:repeat(2,1fr)}.results{grid-template-columns:1fr 1fr}.navright{gap:10px}}@media(max-width:520px){.results{grid-template-columns:1fr}.wrap{width:calc(100% - 26px)}.panel{padding:16px}.hero{padding:48px 0 24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a class="brand" href="/">AI <span>NAVIGATOR</span></a><div class="navright"><a href="/" data-t="tools">AI 工具</a><a href="/rankings/" data-t="ranking">模型榜单</a><a href="/compare/" data-t="compare">模型对比</a><button class="lang" id="lang">EN / 中文</button></div></nav></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">MODEL DISCOVERY · 13.0</div><h1><span class="shine" data-t="title">AI 模型智能推荐</span></h1><p data-t="intro">告诉我们你要完成什么任务，AI Navigator 将根据公开评测数据筛选可参考的模型，并解释推荐依据。</p></section>
+<section class="panel"><h2 data-t="choose">你准备用 AI 做什么？</h2><div class="muted" data-t="chooseSub">选择一个主要用途。推荐结果会标明使用的是专项评测还是综合能力参考。</div>
+<div class="tasks" id="tasks">
+<button class="task active" data-task="general"><strong data-t="general">综合能力</strong><span data-t="generalSub">通用任务参考</span></button>
+<button class="task" data-task="math"><strong data-t="math">数学推理</strong><span data-t="mathSub">优先使用数学专项分数</span></button>
+<button class="task" data-task="software_engineering"><strong data-t="code">编程开发</strong><span data-t="codeSub">优先使用软件工程专项分数</span></button>
+<button class="task" data-task="writing"><strong data-t="writing">写作创作</strong><span data-t="writingSub">以综合能力作为参考</span></button>
+<button class="task" data-task="research"><strong data-t="research">研究分析</strong><span data-t="researchSub">以综合能力作为参考</span></button>
+<button class="task" data-task="translation"><strong data-t="translation">翻译语言</strong><span data-t="translationSub">以综合能力作为参考</span></button>
+</div>
+<div class="toolbar"><input class="search" id="search" type="search" data-placeholder="search" placeholder="搜索模型或厂商…"><select class="select" id="limit"><option value="3">Top 3</option><option value="5" selected>Top 5</option><option value="10">Top 10</option></select><span class="muted" id="status">正在读取排行榜数据…</span></div>
+<div id="results" class="results"><div class="empty">正在加载模型数据…</div></div>
+<div class="note" id="method">说明：只有数据源明确提供专项分数时，才会按专项分数排序。写作、研究、翻译等用途目前没有独立专项分数，结果仅按 ECI 综合能力提供参考，不代表该任务的专项胜任力。</div>
+</section>
+</main>
+<footer class="wrap">© 2026 AI Navigator · Epoch AI ECI public data · Independent project</footer>
+<script>
+const TXT={
+zh:{tools:"AI 工具",ranking:"模型榜单",compare:"模型对比",title:"AI 模型智能推荐",intro:"告诉我们你要完成什么任务，AI Navigator 将根据公开评测数据筛选可参考的模型，并解释推荐依据。",choose:"你准备用 AI 做什么？",chooseSub:"选择一个主要用途。推荐结果会标明使用的是专项评测还是综合能力参考。",general:"综合能力",generalSub:"通用任务参考",math:"数学推理",mathSub:"优先使用数学专项分数",code:"编程开发",codeSub:"优先使用软件工程专项分数",writing:"写作创作",writingSub:"以综合能力作为参考",research:"研究分析",researchSub:"以综合能力作为参考",translation:"翻译语言",translationSub:"以综合能力作为参考",search:"搜索模型或厂商…",loading:"正在读取排行榜数据…",count:"个模型可供参考",noData:"暂时无法读取模型数据，请稍后刷新。",noMatch:"没有找到匹配的模型。",reasonOverall:"该模型在 Epoch AI ECI 综合能力榜中排名靠前。当前数据没有提供此用途的独立专项分数，因此这里只作为综合能力参考。",reasonDomain:"该模型在数据源提供的此领域专项分数中排名靠前。",domainUnavailable:"当前同步数据没有提供该领域的专项分数，不能据此可靠地进行专项排序。",overallTag:"综合能力参考",domainTag:"专项评测数据",score:"分",rank:"综合榜排名",domainRank:"专项分排名",compareBtn:"加入模型对比",rankingBtn:"查看排行榜",method:"说明：只有数据源明确提供专项分数时，才会按专项分数排序。写作、研究、翻译等用途目前没有独立专项分数，结果仅按 ECI 综合能力提供参考，不代表该任务的专项胜任力。",taskMath:"数学推理",taskCode:"软件工程",taskGeneral:"综合能力",taskWriting:"写作",taskResearch:"研究分析",taskTranslation:"翻译"},
+en:{tools:"AI Tools",ranking:"Model Rankings",compare:"Model Compare",title:"AI Model Recommender",intro:"Choose a task. AI Navigator ranks available models using public evaluation data and explains the basis for each recommendation.",choose:"What do you want to do with AI?",chooseSub:"Choose one primary use case. Results distinguish task-specific scores from general capability references.",general:"Overall capability",generalSub:"General-purpose reference",math:"Math reasoning",mathSub:"Uses math-specific scores when available",code:"Software engineering",codeSub:"Uses software-engineering scores when available",writing:"Writing",writingSub:"Overall capability reference",research:"Research",researchSub:"Overall capability reference",translation:"Translation",translationSub:"Overall capability reference",search:"Search model or provider…",loading:"Loading leaderboard data…",count:"models available",noData:"Model data is unavailable. Please refresh later.",noMatch:"No matching models found.",reasonOverall:"This model ranks highly in Epoch AI ECI overall capability. The source does not provide a dedicated score for this use case, so this is a general capability reference only.",reasonDomain:"This model ranks highly in the domain-specific scores supplied by the source.",domainUnavailable:"The latest data does not include a score for this domain, so a reliable domain-specific ranking cannot be produced.",overallTag:"Overall reference",domainTag:"Domain benchmark",score:"pts",rank:"Overall rank",domainRank:"Domain rank",compareBtn:"Add to comparison",rankingBtn:"View leaderboard",method:"Method: domain-specific rankings are shown only when the source explicitly provides domain scores. Writing, research and translation currently use overall ECI only; this is not a task-specific proficiency claim.",taskMath:"Math reasoning",taskCode:"Software engineering",taskGeneral:"Overall capability",taskWriting:"Writing",taskResearch:"Research",taskTranslation:"Translation"}
+};
+let lang="zh",task="general",all=[],data=null;
+const $=id=>document.getElementById(id), t=k=>TXT[lang][k]||k, esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function scoreFor(m){if(task==="math")return m.domain_scores?.math;if(task==="software_engineering")return m.domain_scores?.software_engineering;return m.eci}
+function isDomain(){return task==="math"||task==="software_engineering"}
+function render(){
+ const q=$("search").value.trim().toLowerCase();
+ const hasDomain=all.some(m=>Number.isFinite(Number(scoreFor(m)))&&scoreFor(m)!==undefined&&scoreFor(m)!==null);
+ let rows=all.filter(m=>(!q||(`${m.model} ${m.lab||""}`).toLowerCase().includes(q))&&Number.isFinite(Number(scoreFor(m)))&&scoreFor(m)!==undefined&&scoreFor(m)!==null);
+ rows.sort((a,b)=>Number(scoreFor(b))-Number(scoreFor(a)));
+ const limit=Number($("limit").value)||5;
+ $("status").textContent=rows.length?`${rows.length} ${t("count")}`:"";
+ if(isDomain()&&!hasDomain){$("results").innerHTML=`<div class="empty">${t("domainUnavailable")}<br><a href="/rankings/" style="color:var(--cyan)">${t("rankingBtn")} ↗</a></div>`;return}
+ if(!rows.length){$("results").innerHTML=`<div class="empty">${all.length?t("noMatch"):t("noData")}</div>`;return}
+ const taskLabel=task==="math"?t("taskMath"):task==="software_engineering"?t("taskCode"):t("task"+task.charAt(0).toUpperCase()+task.slice(1));
+ $("results").innerHTML=rows.slice(0,limit).map((m,i)=>{
+ const s=Number(scoreFor(m)),rank=i+1,tag=isDomain()?t("domainTag"):t("overallTag");
+ const reason=isDomain()?t("reasonDomain"):t("reasonOverall");
+ const params=new URLSearchParams({models:m.model});
+ return `<article class="card"><div class="rank">#${rank} · ${isDomain()?t("domainRank"):t("rank")}</div><h3>${esc(m.model)}</h3><div class="lab">${esc(m.lab||"—")}</div><div class="score">${s.toFixed(2)} <small>${t("score")}</small></div><span class="tag">${tag}</span><span class="tag">${esc(taskLabel)}</span><p class="reason">${reason}</p><div class="muted">${t("rank")}: #${m.rank??"—"} · ECI: ${Number(m.eci).toFixed(2)}</div><div class="actions"><a class="btn primary" href="/compare/?${params.toString()}">${t("compareBtn")}</a><a class="btn" href="/rankings/">${t("rankingBtn")}</a></div></article>`
+ }).join("");
+}
+async function load(){
+ try{const r=await fetch("/data/model-rankings.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);data=await r.json();all=Array.isArray(data.models)?data.models:[];render()}
+ catch(e){$("results").innerHTML=`<div class="empty">${t("noData")}<br>${esc(e.message)}</div>`}
+}
+document.querySelectorAll("[data-task]").forEach(b=>b.addEventListener("click",()=>{task=b.dataset.task;document.querySelectorAll("[data-task]").forEach(x=>x.classList.toggle("active",x===b));render()}));
+$("search").addEventListener("input",render);$("limit").addEventListener("change",render);
+$("lang").addEventListener("click",()=>{lang=lang==="zh"?"en":"zh";document.documentElement.lang=lang==="zh"?"zh-CN":"en";document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));$("search").placeholder=t("search");$("method").textContent=t("method");render()});
+load();
+</script>
+</body></html>

@@ -34,14 +34,17 @@ jobs:
       - name: Archive ranking history when data changes
         run: python scripts/archive_model_history.py
 
-      - name: Commit updated ranking and history data
+      - name: Build model release tracking feed
+        run: python scripts/update_model_releases.py
+
+      - name: Commit updated ranking, history and release data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/model-rankings.json data/model-history.json
+          git add data/model-rankings.json data/model-history.json data/model-releases.json
           if git diff --cached --quiet; then
             echo "No ranking data changes to commit."
           else
-            git commit -m "chore: refresh AI model rankings"
+            git commit -m "chore: refresh AI model intelligence data"
             git push
           fi

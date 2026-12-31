@@ -17,44 +17,54 @@ let rows=[];const $=id=>document.getElementById(id),esc=v=>String(v??'').replace
 
 
 
+
+
+
 <script>
 (function () {
   const nav = document.querySelector('.ainav20-nav');
-  if (!nav || nav.dataset.dropdownReady === '2') return;
-  nav.dataset.dropdownReady = '2';
+  if (!nav || nav.dataset.dropdownReady === '4') return;
+  nav.dataset.dropdownReady = '4';
 
   const groups = Array.from(nav.querySelectorAll('.ainav20-group'));
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const closeOthers = current => groups.forEach(group => {
-    if (group !== current) group.open = false;
-  });
+  let closeTimer = null;
+
+  const cancelClose = () => {
+    if (closeTimer !== null) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+  };
   const closeAll = () => groups.forEach(group => { group.open = false; });
+  const openOnly = current => {
+    groups.forEach(group => { group.open = group === current; });
+  };
+
+  if (finePointer) {
+    nav.addEventListener('pointerenter', cancelClose);
+    nav.addEventListener('pointerleave', () => {
+      cancelClose();
+      closeTimer = window.setTimeout(closeAll, 180);
+    });
+  }
 
   groups.forEach(group => {
     const summary = group.querySelector(':scope > summary');
-    let timer = null;
-
     group.addEventListener('pointerenter', () => {
       if (!finePointer) return;
-      if (timer) window.clearTimeout(timer);
-      closeOthers(group);
-      group.open = true;
-    });
-
-    group.addEventListener('pointerleave', () => {
-      if (!finePointer) return;
-      if (timer) window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        if (!group.matches(':hover')) group.open = false;
-      }, 220);
+      cancelClose();
+      openOnly(group);
     });
 
     summary.addEventListener('click', event => {
       event.preventDefault();
-      if (timer) window.clearTimeout(timer);
-      const willOpen = !group.open;
-      closeOthers(group);
-      group.open = willOpen;
+      cancelClose();
+      if (group.open) {
+        closeAll();
+      } else {
+        openOnly(group);
+      }
     });
   });
 

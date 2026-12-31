@@ -2,8 +2,21 @@
 <style>
 :root{--bg:#080d19;--panel:#101a2c;--line:#263651;--txt:#edf4ff;--muted:#9baac2;--cyan:#65e7ff;--violet:#a58bff;--green:#73e2b3;--red:#ff8c9c;--amber:#f6cb78}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b3260 0,transparent 48%),var(--bg);color:var(--txt);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.wrap{max-width:1160px;width:calc(100% - 40px);margin:auto}header{position:sticky;top:0;background:#080d19df;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);z-index:5}nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{font-size:20px;font-weight:850}.brand span{color:var(--cyan)}.navright{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px}.navright a:hover{color:var(--cyan)}.hero{text-align:center;padding:62px 0 28px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:800}h1{font-size:clamp(34px,6vw,56px);margin:14px 0 10px}.shine{background:linear-gradient(90deg,#fff,#76eaff,#ac91ff);color:transparent;background-clip:text}.muted{color:var(--muted);font-size:12px;line-height:1.8}.panel{border:1px solid var(--line);border-radius:18px;background:#0e1728cc;padding:22px;margin:0 0 18px;box-shadow:0 18px 55px #0002}.panel h2{font-size:18px;margin:0 0 7px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{border:1px solid var(--line);border-radius:14px;padding:17px;background:linear-gradient(145deg,#14243a,#0e1728);min-width:0}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;color:var(--green);font-size:25px;margin-top:8px;overflow-wrap:anywhere}.stat em{display:block;color:var(--muted);font-size:11px;font-style:normal;margin-top:4px}.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.barlist{display:grid;gap:12px;margin-top:17px}.barrow{display:grid;grid-template-columns:minmax(100px,180px) 1fr 82px;align-items:center;gap:10px;font-size:12px}.barname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track{height:10px;border-radius:20px;background:#1b2940;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--cyan),var(--violet))}.value{text-align:right;font-variant-numeric:tabular-nums;color:#dce8fb}.table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px}.table th,.table td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:600}.up{color:var(--green)}.down{color:var(--red)}.flat{color:var(--amber)}.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 8px;color:var(--muted);font-size:10px}.empty{padding:24px;text-align:center;border:1px dashed var(--line);border-radius:13px;color:var(--muted);line-height:1.8;margin-top:14px}.note{padding:14px;border:1px solid var(--line);border-radius:12px;background:#101b2d;color:var(--muted);font-size:11px;line-height:1.8;margin-top:14px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.search,.btn{border:1px solid var(--line);background:#111c30;color:var(--txt);border-radius:10px;padding:10px 13px}.search{min-width:220px;flex:1}.btn{cursor:pointer}.btn:hover{border-color:var(--cyan)}footer{text-align:center;color:var(--muted);font-size:11px;padding:28px 0 40px}@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}@media(max-width:560px){.wrap{width:calc(100% - 24px)}nav{padding:12px 0}.navright{gap:10px}.hero{padding:44px 0 22px}.panel{padding:15px}.barrow{grid-template-columns:95px 1fr 70px;gap:7px}.table{font-size:11px}.table th,.table td{padding:10px 5px}}
 
-/* AI Navigator 20.0 unified responsive navigation */
-.ainav20-nav{position:relative;z-index:50;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid var(--line,rgba(120,160,200,.2))}.ainav20-nav .brand{flex:0 0 auto;white-space:nowrap;text-decoration:none}.ainav20-links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.5vw,22px);min-width:0;color:var(--muted,#aab8cc);font-size:13px}.ainav20-links>a,.ainav20-group>summary{color:inherit;text-decoration:none;white-space:nowrap;cursor:pointer;list-style:none;transition:color .18s ease}.ainav20-links>a:hover,.ainav20-group>summary:hover,.ainav20-group[open]>summary{color:var(--cyan,#72eaff)}.ainav20-group{position:relative}.ainav20-group>summary::-webkit-details-marker{display:none}.ainav20-group>summary:after{content:"⌄";font-size:11px;margin-left:6px;opacity:.7}.ainav20-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:205px;padding:8px;border:1px solid var(--line,rgba(120,160,200,.25));border-radius:13px;background:rgba(10,19,34,.98);box-shadow:0 18px 48px rgba(0,0,0,.38);backdrop-filter:blur(16px)}.ainav20-group:hover .ainav20-menu,.ainav20-group[open] .ainav20-menu{display:grid;gap:3px}.ainav20-menu a{display:block;padding:10px 12px;border-radius:8px;color:var(--muted,#aab8cc);text-decoration:none;white-space:nowrap}.ainav20-menu a:hover{background:rgba(74,190,230,.12);color:var(--cyan,#72eaff)}.ainav20-links .lang{flex:0 0 auto;white-space:nowrap}@media(max-width:900px){.ainav20-nav{align-items:flex-start;flex-direction:column;gap:12px;padding:14px 0}.ainav20-links{width:100%;justify-content:flex-start;flex-wrap:wrap;gap:10px 16px;padding-bottom:4px}.ainav20-menu{left:0;transform:none;top:100%;z-index:60}}@media(max-width:520px){.ainav20-links{font-size:12px;gap:9px 13px}.ainav20-menu{position:fixed;left:14px;right:14px;top:auto;transform:none;min-width:0}.ainav20-menu a{white-space:normal}}
+
+/* AI Navigator 20.0.1 — single-open, self-closing dropdown behavior */
+.ainav20-group{position:relative;z-index:1}
+.ainav20-group[open]{z-index:100}
+.ainav20-menu{display:none;position:absolute;top:100%;left:0;right:auto;transform:none;min-width:225px;max-width:min(280px,calc(100vw - 28px));padding:8px;border:1px solid var(--line,rgba(120,160,200,.25));border-radius:13px;background:rgba(10,19,34,.98);box-shadow:0 18px 48px rgba(0,0,0,.38);backdrop-filter:blur(16px);z-index:110}
+.ainav20-group[open]>.ainav20-menu{display:grid;gap:3px}
+.ainav20-menu a{display:block;padding:10px 12px;border-radius:8px;color:var(--muted,#aab8cc);text-decoration:none;white-space:normal}
+.ainav20-menu a:hover,.ainav20-menu a:focus-visible{background:rgba(74,190,230,.12);color:var(--cyan,#72eaff)}
+.ainav20-group>summary{position:relative;z-index:2}
+@media(max-width:900px){
+ .ainav20-menu{left:0;right:auto;top:100%;transform:none;z-index:110}
+}
+@media(max-width:520px){
+ .ainav20-menu{position:absolute;left:0;right:auto;top:100%;min-width:210px;max-width:calc(100vw - 28px)}
+}
 
 </style></head><body><header><div class="wrap"><nav class="ainav20-nav" aria-label="Main navigation"><a class="brand" href="/" aria-label="AI Navigator home">AI <span>NAVIGATOR</span></a><div class="ainav20-links"><details class="ainav20-group"><summary>AI 工具</summary><div class="ainav20-menu"><a href="/#tools">工具库 / Tool Library</a><a href="/#trending">热门推荐 / Trending</a><a href="/#featured">编辑精选 / Featured</a></div></details><details class="ainav20-group"><summary>模型中心</summary><div class="ainav20-menu"><a href="/rankings/">模型排行榜 / Rankings</a><a href="/compare/">模型对比 / Compare</a><a href="/recommend/">智能推荐 / Recommendations</a><a href="/models/">模型详情 / Model Profiles</a></div></details><details class="ainav20-group"><summary>行业情报</summary><div class="ainav20-menu"><a href="/news/">AI 新闻 / AI News</a><a href="/releases/">发布追踪 / Release Tracker</a><a href="/labs/">厂商情报 / Company Intelligence</a></div></details><details class="ainav20-group"><summary>模型分析</summary><div class="ainav20-menu"><a href="/history/">历史趋势 / History</a><a href="/insights/">深度分析 / Insights</a></div></details><a class="ainav20-about" href="/#about">关于平台</a><button class="lang" id="lang" type="button">EN / 中文</button></div></nav></div></header>
 <main class="wrap"><section class="hero"><div class="eyebrow">MODEL INTELLIGENCE · DATA-DRIVEN INSIGHTS</div><h1 class="shine">AI 模型深度分析</h1><p class="muted">从分数差距、厂商分布和真实历史快照，理解 AI 模型竞争格局。</p><div class="toolbar"><input id="search" class="search" placeholder="搜索模型或厂商…" aria-label="搜索模型或厂商"><button id="lang" class="btn">EN / 中文</button></div></section>
@@ -21,4 +34,69 @@ const snaps=hist.snapshots||[];if(snaps.length>=2){const prev=snaps[snaps.length
 const pairs=[];for(let i=0;i<sorted.length-1;i++)pairs.push({a:sorted[i],b:sorted[i+1],gap:Number(sorted[i].eci)-Number(sorted[i+1].eci)});pairs.sort((a,b)=>a.gap-b.gap);$('closest').className='';$('closest').innerHTML=pairs.length?`<table class="table"><thead><tr><th>模型 A</th><th>模型 B</th><th>ECI 分差</th></tr></thead><tbody>${pairs.slice(0,8).map(x=>`<tr><td>${esc(x.a.model)}</td><td>${esc(x.b.model)}</td><td>${f(x.gap)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">模型数量不足，暂时无法比较。</div>';$('sourceInfo').textContent=`数据源：${ranking.provider||'Epoch AI'} · 历史快照：${hist.snapshot_count??snaps.length} · 最后检查：${ranking.last_checked_at||'—'}`;}
 async function init(){try{const [a,b]=await Promise.all([fetch('/data/model-rankings.json?ts='+Date.now(),{cache:'no-store'}),fetch('/data/model-history.json?ts='+Date.now(),{cache:'no-store'})]);if(!a.ok)throw Error('无法读取当前排行榜数据');ranking=await a.json();hist=b.ok?await b.json():{snapshots:[],snapshot_count:0};models=Array.isArray(ranking.models)?ranking.models:[];render()}catch(e){$('overviewNote').textContent=e.message;$('topBars').innerHTML='<div class="empty">数据暂不可用，请稍后刷新。</div>';$('labs').innerHTML='<div class="empty">数据暂不可用。</div>'}}
 $('search').addEventListener('input',render);$('lang').addEventListener('click',()=>{lang=lang==='zh'?'en':'zh';document.documentElement.lang=lang==='zh'?'zh-CN':'en';$('lang').textContent=lang==='zh'?'EN / 中文':'中文 / EN';$('search').placeholder=lang==='zh'?'搜索模型或厂商…':'Search models or labs…'});init();
-</script></body></html>
+</script>
+<script>
+(function () {
+  const nav = document.querySelector('.ainav20-nav');
+  if (!nav || nav.dataset.dropdownReady === '1') return;
+  nav.dataset.dropdownReady = '1';
+  const groups = Array.from(nav.querySelectorAll('.ainav20-group'));
+  const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const closeOthers = (keep) => groups.forEach(group => { if (group !== keep) group.open = false; });
+  const closeAll = () => groups.forEach(group => { group.open = false; });
+
+  groups.forEach(group => {
+    const summary = group.querySelector(':scope > summary');
+    let closeTimer = null;
+    const cancelClose = () => { if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; } };
+    const scheduleClose = () => {
+      cancelClose();
+      closeTimer = setTimeout(() => {
+        if (!group.matches(':hover') && !group.contains(document.activeElement)) group.open = false;
+      }, 140);
+    };
+
+    if (canHover) {
+      group.addEventListener('pointerenter', () => {
+        cancelClose();
+        closeOthers(group);
+        group.open = true;
+      });
+      group.addEventListener('pointerleave', scheduleClose);
+    }
+
+    summary.addEventListener('click', event => {
+      event.preventDefault();
+      cancelClose();
+      if (canHover) {
+        closeOthers(group);
+        group.open = true;
+      } else {
+        const shouldOpen = !group.open;
+        closeOthers(group);
+        group.open = shouldOpen;
+      }
+    });
+
+    group.addEventListener('focusout', () => {
+      setTimeout(() => {
+        if (!group.contains(document.activeElement) && !(canHover && group.matches(':hover'))) group.open = false;
+      }, 0);
+    });
+
+    group.querySelectorAll('.ainav20-menu a').forEach(link => {
+      link.addEventListener('click', () => closeAll());
+    });
+  });
+
+  document.addEventListener('pointerdown', event => {
+    if (!nav.contains(event.target)) closeAll();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeAll();
+  });
+  window.addEventListener('resize', closeAll, {passive:true});
+})();
+</script>
+
+</body></html>

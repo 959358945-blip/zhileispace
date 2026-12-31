@@ -31,8 +31,21 @@ main{padding-bottom:70px}.heading{margin-bottom:20px}.heading h2{font-size:26px;
 dialog{width:min(550px,calc(100% - 28px));background:#111c30;color:var(--txt);border:1px solid #65e7ff66;border-radius:18px;padding:22px}dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.modalhead{display:flex;gap:12px;align-items:center}.modalhead button{margin-left:auto}.close{background:#1c2b43;border:1px solid var(--line);color:white;border-radius:8px;padding:7px}.modalcopy{color:var(--muted);font-size:14px;line-height:1.8}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.featured,.latest-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid{grid-template-columns:1fr}.featured,.latest-grid{grid-template-columns:1fr 1fr;gap:8px}.feature{padding:12px 10px}.navright>a{display:none}.hero{padding:65px 0 45px}.hero h1{letter-spacing:-1px}.stats{gap:22px}.wrap{width:calc(100% - 30px)}}
 
-/* AI Navigator 20.0 unified responsive navigation */
-.ainav20-nav{position:relative;z-index:50;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid var(--line,rgba(120,160,200,.2))}.ainav20-nav .brand{flex:0 0 auto;white-space:nowrap;text-decoration:none}.ainav20-links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.5vw,22px);min-width:0;color:var(--muted,#aab8cc);font-size:13px}.ainav20-links>a,.ainav20-group>summary{color:inherit;text-decoration:none;white-space:nowrap;cursor:pointer;list-style:none;transition:color .18s ease}.ainav20-links>a:hover,.ainav20-group>summary:hover,.ainav20-group[open]>summary{color:var(--cyan,#72eaff)}.ainav20-group{position:relative}.ainav20-group>summary::-webkit-details-marker{display:none}.ainav20-group>summary:after{content:"⌄";font-size:11px;margin-left:6px;opacity:.7}.ainav20-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:205px;padding:8px;border:1px solid var(--line,rgba(120,160,200,.25));border-radius:13px;background:rgba(10,19,34,.98);box-shadow:0 18px 48px rgba(0,0,0,.38);backdrop-filter:blur(16px)}.ainav20-group:hover .ainav20-menu,.ainav20-group[open] .ainav20-menu{display:grid;gap:3px}.ainav20-menu a{display:block;padding:10px 12px;border-radius:8px;color:var(--muted,#aab8cc);text-decoration:none;white-space:nowrap}.ainav20-menu a:hover{background:rgba(74,190,230,.12);color:var(--cyan,#72eaff)}.ainav20-links .lang{flex:0 0 auto;white-space:nowrap}@media(max-width:900px){.ainav20-nav{align-items:flex-start;flex-direction:column;gap:12px;padding:14px 0}.ainav20-links{width:100%;justify-content:flex-start;flex-wrap:wrap;gap:10px 16px;padding-bottom:4px}.ainav20-menu{left:0;transform:none;top:100%;z-index:60}}@media(max-width:520px){.ainav20-links{font-size:12px;gap:9px 13px}.ainav20-menu{position:fixed;left:14px;right:14px;top:auto;transform:none;min-width:0}.ainav20-menu a{white-space:normal}}
+
+/* AI Navigator 20.0.1 — single-open, self-closing dropdown behavior */
+.ainav20-group{position:relative;z-index:1}
+.ainav20-group[open]{z-index:100}
+.ainav20-menu{display:none;position:absolute;top:100%;left:0;right:auto;transform:none;min-width:225px;max-width:min(280px,calc(100vw - 28px));padding:8px;border:1px solid var(--line,rgba(120,160,200,.25));border-radius:13px;background:rgba(10,19,34,.98);box-shadow:0 18px 48px rgba(0,0,0,.38);backdrop-filter:blur(16px);z-index:110}
+.ainav20-group[open]>.ainav20-menu{display:grid;gap:3px}
+.ainav20-menu a{display:block;padding:10px 12px;border-radius:8px;color:var(--muted,#aab8cc);text-decoration:none;white-space:normal}
+.ainav20-menu a:hover,.ainav20-menu a:focus-visible{background:rgba(74,190,230,.12);color:var(--cyan,#72eaff)}
+.ainav20-group>summary{position:relative;z-index:2}
+@media(max-width:900px){
+ .ainav20-menu{left:0;right:auto;top:100%;transform:none;z-index:110}
+}
+@media(max-width:520px){
+ .ainav20-menu{position:absolute;left:0;right:auto;top:100%;min-width:210px;max-width:calc(100vw - 28px)}
+}
 
 </style><style>#topography-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}.topography-canvas{width:100%;height:100%;display:block}body>*:not(#topography-bg){position:relative;z-index:1}</style><style>.rb-gradient-text{background-image:linear-gradient(90deg,#58e6ff,#5227ff,#ff9ffc,#58e6ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:rb-gradient-move 8s ease-in-out infinite alternate}@keyframes rb-gradient-move{0%{background-position:0% 50%}100%{background-position:100% 50%}}</style><style>.navright{display:inline-flex;align-items:center;gap:6px;padding:5px;border-radius:999px;background:rgba(10,18,32,.55);border:1px solid rgba(88,230,255,.25);backdrop-filter:blur(12px)}.navright a,.navright .lang{position:relative;overflow:hidden;border-radius:999px;padding:8px 16px!important;transition:color .3s}.navright a::before,.navright .lang::before{content:'';position:absolute;inset:0;border-radius:999px;background:linear-gradient(90deg,#58e6ff,#5227ff);transform:translateY(101%);transition:transform .35s cubic-bezier(.65,0,.35,1);z-index:-1}.navright a:hover,.navright .lang:hover{color:#fff}.navright a:hover::before,.navright .lang:hover::before{transform:translateY(0)}</style></head><body><div id="topography-bg" aria-hidden="true"></div>
 <header><div class="wrap"><nav class="ainav20-nav" aria-label="Main navigation"><a class="brand" href="/" aria-label="AI Navigator home">AI <span>NAVIGATOR</span></a><div class="ainav20-links"><details class="ainav20-group"><summary>AI 工具</summary><div class="ainav20-menu"><a href="/#tools">工具库 / Tool Library</a><a href="/#trending">热门推荐 / Trending</a><a href="/#featured">编辑精选 / Featured</a></div></details><details class="ainav20-group"><summary>模型中心</summary><div class="ainav20-menu"><a href="/rankings/">模型排行榜 / Rankings</a><a href="/compare/">模型对比 / Compare</a><a href="/recommend/">智能推荐 / Recommendations</a><a href="/models/">模型详情 / Model Profiles</a></div></details><details class="ainav20-group"><summary>行业情报</summary><div class="ainav20-menu"><a href="/news/">AI 新闻 / AI News</a><a href="/releases/">发布追踪 / Release Tracker</a><a href="/labs/">厂商情报 / Company Intelligence</a></div></details><details class="ainav20-group"><summary>模型分析</summary><div class="ainav20-menu"><a href="/history/">历史趋势 / History</a><a href="/insights/">深度分析 / Insights</a></div></details><a class="ainav20-about" href="/#about">关于平台</a><button class="lang" id="lang" type="button">EN / 中文</button></div></nav></div></header>
@@ -155,4 +168,69 @@ function detail(x){$("mi").innerHTML=logoHTML(x).replace(/^<div class="logo">|<\
 $("lang").onclick=()=>{en=!en;document.documentElement.lang=en?"en":"zh-CN";document.querySelectorAll("[data-word]").forEach(e=>{let v=W[e.dataset.word];if(v)e.textContent=v[en?1:0]});$("q").placeholder=en?"Search tools or use cases, e.g. AI image":"搜索工具名称或用途，例如：AI 绘画";$("sort").options[0].text=en?"Featured":"推荐排序";$("sort").options[1].text=en?"Name A–Z":"名称 A–Z";$("empty").textContent=favoritesOnly?(en?"No favorites yet.":"还没有收藏工具。"):(en?"No matching tools found.":"没有找到匹配的工具。");$("ml").textContent=en?"Visit official site ↗":"访问官方网站 ↗";render();renderLatest();renderDiscovery()};
 document.querySelectorAll("[data-usecase]").forEach(b=>b.onclick=()=>{cat=b.dataset.usecase;favoritesOnly=false;render();$("tools").scrollIntoView({behavior:"smooth"})});
 $("q").oninput=render;$("go").onclick=()=>$("tools").scrollIntoView({behavior:"smooth"});$("sort").onchange=render;$("close").onclick=()=>$("modal").close();$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").close()});render();renderLatest();renderDiscovery();
-</script><script src="/topography.js" defer></script></body></html>
+</script>
+<script>
+(function () {
+  const nav = document.querySelector('.ainav20-nav');
+  if (!nav || nav.dataset.dropdownReady === '1') return;
+  nav.dataset.dropdownReady = '1';
+  const groups = Array.from(nav.querySelectorAll('.ainav20-group'));
+  const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const closeOthers = (keep) => groups.forEach(group => { if (group !== keep) group.open = false; });
+  const closeAll = () => groups.forEach(group => { group.open = false; });
+
+  groups.forEach(group => {
+    const summary = group.querySelector(':scope > summary');
+    let closeTimer = null;
+    const cancelClose = () => { if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; } };
+    const scheduleClose = () => {
+      cancelClose();
+      closeTimer = setTimeout(() => {
+        if (!group.matches(':hover') && !group.contains(document.activeElement)) group.open = false;
+      }, 140);
+    };
+
+    if (canHover) {
+      group.addEventListener('pointerenter', () => {
+        cancelClose();
+        closeOthers(group);
+        group.open = true;
+      });
+      group.addEventListener('pointerleave', scheduleClose);
+    }
+
+    summary.addEventListener('click', event => {
+      event.preventDefault();
+      cancelClose();
+      if (canHover) {
+        closeOthers(group);
+        group.open = true;
+      } else {
+        const shouldOpen = !group.open;
+        closeOthers(group);
+        group.open = shouldOpen;
+      }
+    });
+
+    group.addEventListener('focusout', () => {
+      setTimeout(() => {
+        if (!group.contains(document.activeElement) && !(canHover && group.matches(':hover'))) group.open = false;
+      }, 0);
+    });
+
+    group.querySelectorAll('.ainav20-menu a').forEach(link => {
+      link.addEventListener('click', () => closeAll());
+    });
+  });
+
+  document.addEventListener('pointerdown', event => {
+    if (!nav.contains(event.target)) closeAll();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeAll();
+  });
+  window.addEventListener('resize', closeAll, {passive:true});
+})();
+</script>
+
+<script src="/topography.js" defer></script></body></html>

@@ -4,67 +4,57 @@
 /* AI Navigator 20.0 unified responsive navigation */
 .ainav20-nav{position:relative;z-index:50;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid var(--line,rgba(120,160,200,.2))}.ainav20-nav .brand{flex:0 0 auto;white-space:nowrap;text-decoration:none}.ainav20-links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.5vw,22px);min-width:0;color:var(--muted,#aab8cc);font-size:13px}.ainav20-links>a,.ainav20-group>summary{color:inherit;text-decoration:none;white-space:nowrap;cursor:pointer;list-style:none;transition:color .18s ease}.ainav20-links>a:hover,.ainav20-group>summary:hover,.ainav20-group[open]>summary{color:var(--cyan,#72eaff)}.ainav20-group{position:relative;z-index:1}.ainav20-group[open]{z-index:100}.ainav20-group>summary::-webkit-details-marker{display:none}.ainav20-group>summary:after{content:"⌄";font-size:11px;margin-left:6px;opacity:.7}.ainav20-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:205px;padding:8px;border:1px solid var(--line,rgba(120,160,200,.25));border-radius:13px;background:rgba(10,19,34,.98);box-shadow:0 18px 48px rgba(0,0,0,.38);backdrop-filter:blur(16px);z-index:110}.ainav20-group[open] .ainav20-menu{display:grid;gap:3px}.ainav20-menu a{display:block;padding:10px 12px;border-radius:8px;color:var(--muted,#aab8cc);text-decoration:none;white-space:nowrap}.ainav20-menu a:hover{background:rgba(74,190,230,.12);color:var(--cyan,#72eaff)}.ainav20-links .lang{flex:0 0 auto;white-space:nowrap}@media(max-width:900px){.ainav20-nav{align-items:flex-start;flex-direction:column;gap:12px;padding:14px 0}.ainav20-links{width:100%;justify-content:flex-start;flex-wrap:wrap;gap:10px 16px;padding-bottom:4px}.ainav20-menu{left:0;transform:none;top:calc(100% + 8px);z-index:60}}@media(max-width:520px){.ainav20-links{font-size:12px;gap:9px 13px}.ainav20-menu{position:fixed;left:14px;right:14px;top:auto;transform:none;min-width:0}.ainav20-menu a{white-space:normal}}
 
+
+/* 20.0.3 dropdown hit-area and stacking fix */
+.ainav20-group{position:relative;z-index:1}
+.ainav20-group[open]{z-index:200}
+.ainav20-menu{z-index:210;pointer-events:auto}
+.ainav20-menu a{position:relative;display:flex;align-items:center;min-height:40px;box-sizing:border-box;width:100%;padding:10px 12px;pointer-events:auto;cursor:pointer;z-index:1}
+
 </style></head><body><header><div class="wrap"><nav class="ainav20-nav" aria-label="Main navigation"><a class="brand" href="/" aria-label="AI Navigator home">AI <span>NAVIGATOR</span></a><div class="ainav20-links"><details class="ainav20-group"><summary>AI 工具</summary><div class="ainav20-menu"><a href="/#tools">工具库 / Tool Library</a><a href="/#trending">热门推荐 / Trending</a><a href="/#featured">编辑精选 / Featured</a></div></details><details class="ainav20-group"><summary>模型中心</summary><div class="ainav20-menu"><a href="/rankings/">模型排行榜 / Rankings</a><a href="/compare/">模型对比 / Compare</a><a href="/recommend/">智能推荐 / Recommendations</a><a href="/models/">模型详情 / Model Profiles</a></div></details><details class="ainav20-group"><summary>行业情报</summary><div class="ainav20-menu"><a href="/news/">AI 新闻 / AI News</a><a href="/releases/">发布追踪 / Release Tracker</a><a href="/labs/">厂商情报 / Company Intelligence</a></div></details><details class="ainav20-group"><summary>模型分析</summary><div class="ainav20-menu"><a href="/history/">历史趋势 / History</a><a href="/insights/">深度分析 / Insights</a></div></details><a class="ainav20-about" href="/#about">关于平台</a><button class="lang" id="lang" type="button">EN / 中文</button></div></nav></div></header><main class="wrap"><section class="hero"><div class="eyebrow">AI INDUSTRY · COMPETITIVE INTELLIGENCE</div><h1 class="shine">厂商竞争情报中心</h1><p class="muted">基于当前公开 ECI 模型榜单，观察各厂商的模型覆盖与分数分布。</p></section><section class="panel"><div class="grid"><div class="stat"><small>统计厂商数</small><strong id="labCount">—</strong></div><div class="stat"><small>上榜模型数</small><strong id="modelCount">—</strong></div><div class="stat"><small>榜单最高均分厂商</small><strong id="bestLab" style="font-size:17px">—</strong></div><div class="stat"><small>数据更新时间</small><strong id="updated" style="font-size:15px">—</strong></div></div></section><section class="panel"><h2>厂商综合对比</h2><p class="muted">默认按上榜模型数量排序。平均 ECI 为该厂商当前上榜模型的简单平均值。</p><div class="toolbar"><input id="search" class="search" placeholder="搜索厂商名称…"><select id="sort" class="select"><option value="count">按模型数量</option><option value="avg">按平均 ECI</option><option value="best">按最高 ECI</option></select></div><div id="results" class="empty">正在读取公开榜单…</div></section><section class="panel"><h2>厂商模型明细</h2><p class="muted">可展开查看各厂商在当前榜单中的模型与 ECI 分数。</p><div id="details" class="empty">等待数据…</div></section><section class="panel"><h2>统计口径与限制</h2><div class="note">数据来自本站当前 ECI 榜单及 Epoch AI 公开数据。厂商归属沿用上游数据字段；未标注厂商单独归类。模型数量、平均分和最高分只描述当前收录榜单，不等于厂商全部产品实力、市场份额、收入或用户规模。不同模型的 ECI 分数也不能替代具体任务实测。</div></section></main><footer>AI Navigator · Competitive Intelligence · <a href="https://epoch.ai/eci" target="_blank" rel="noopener">Epoch AI ECI</a></footer><script>
 let rows=[];const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=v=>Number.isFinite(Number(v))?Number(v):0,fmt=v=>num(v).toFixed(2);function render(){let q=$('search').value.trim().toLowerCase(),sort=$('sort').value,list=rows.filter(x=>x.name.toLowerCase().includes(q));list.sort((a,b)=>sort==='avg'?b.avg-a.avg:sort==='best'?b.best-a.best:b.count-a.count);$('results').innerHTML=list.length?`<table class="table"><thead><tr><th>厂商</th><th>模型数量</th><th>平均 ECI</th><th>最高 ECI</th><th>模型覆盖</th></tr></thead><tbody>${list.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${x.count}</td><td>${fmt(x.avg)}</td><td>${fmt(x.best)}</td><td><div class="bar"><i style="width:${Math.max(1,x.count/Math.max(1,...list.map(y=>y.count))*100)}%"></i></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">没有匹配的厂商。</div>';$('details').innerHTML=list.length?list.map(x=>`<details style="border-bottom:1px solid #263651;padding:12px 2px"><summary style="cursor:pointer;font-weight:700">${esc(x.name)} · ${x.count} 款模型 · 平均 ECI ${fmt(x.avg)}</summary><table class="table"><tbody>${x.models.sort((a,b)=>num(b.eci)-num(a.eci)).map(m=>`<tr><td><a href="/models/?model=${encodeURIComponent(m.slug||m.model)}">${esc(m.model)}</a></td><td>${fmt(m.eci)}</td><td>#${m.rank??'—'}</td></tr>`).join('')}</tbody></table></details>`).join(''):'<div class="empty">暂无明细。</div>'}async function init(){try{let r=await fetch('/data/model-rankings.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('排行榜数据暂不可用');let d=await r.json(),g={};for(let m of (d.models||[])){let n=String(m.lab||'未标注厂商').trim()||'未标注厂商';(g[n]??=[]).push(m)}rows=Object.entries(g).map(([name,models])=>({name,count:models.length,avg:models.reduce((s,m)=>s+num(m.eci),0)/models.length,best:Math.max(...models.map(m=>num(m.eci))),models}));$('labCount').textContent=rows.length;$('modelCount').textContent=(d.models||[]).length;$('bestLab').textContent=[...rows].sort((a,b)=>b.avg-a.avg)[0]?.name||'—';$('updated').textContent=(d.last_checked_at||'—').slice(0,10);render()}catch(e){$('results').textContent=e.message;$('details').textContent='请稍后刷新页面。'}}$('search').addEventListener('input',render);$('sort').addEventListener('change',render);init();
 </script>
+
+
+
 <script>
 (function () {
   const nav = document.querySelector('.ainav20-nav');
-  if (!nav || nav.dataset.dropdownReady === '1') return;
-  nav.dataset.dropdownReady = '1';
+  if (!nav || nav.dataset.dropdownReady === '2') return;
+  nav.dataset.dropdownReady = '2';
 
   const groups = Array.from(nav.querySelectorAll('.ainav20-group'));
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const closeAll = () => groups.forEach(group => { group.open = false; });
   const closeOthers = current => groups.forEach(group => {
     if (group !== current) group.open = false;
   });
+  const closeAll = () => groups.forEach(group => { group.open = false; });
 
   groups.forEach(group => {
     const summary = group.querySelector(':scope > summary');
     let timer = null;
-    const cancelClose = () => {
-      if (timer !== null) {
-        window.clearTimeout(timer);
-        timer = null;
-      }
-    };
 
-    if (finePointer) {
-      group.addEventListener('pointerenter', () => {
-        cancelClose();
-        closeOthers(group);
-        group.open = true;
-      });
-      group.addEventListener('pointerleave', () => {
-        cancelClose();
-        timer = window.setTimeout(() => {
-          if (!group.matches(':hover') && !group.contains(document.activeElement)) {
-            group.open = false;
-          }
-        }, 120);
-      });
-    }
+    group.addEventListener('pointerenter', () => {
+      if (!finePointer) return;
+      if (timer) window.clearTimeout(timer);
+      closeOthers(group);
+      group.open = true;
+    });
+
+    group.addEventListener('pointerleave', () => {
+      if (!finePointer) return;
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (!group.matches(':hover')) group.open = false;
+      }, 220);
+    });
 
     summary.addEventListener('click', event => {
       event.preventDefault();
-      cancelClose();
-      const next = !group.open;
+      if (timer) window.clearTimeout(timer);
+      const willOpen = !group.open;
       closeOthers(group);
-      group.open = next;
-    });
-
-    group.querySelectorAll('.ainav20-menu a').forEach(link => {
-      link.addEventListener('click', closeAll);
-    });
-
-    group.addEventListener('focusout', () => {
-      window.setTimeout(() => {
-        if (!group.contains(document.activeElement) &&
-            !(finePointer && group.matches(':hover'))) {
-          group.open = false;
-        }
-      }, 0);
+      group.open = willOpen;
     });
   });
 
@@ -74,7 +64,7 @@ let rows=[];const $=id=>document.getElementById(id),esc=v=>String(v??'').replace
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') closeAll();
   });
-  window.addEventListener('resize', closeAll, {passive: true});
+  window.addEventListener('resize', closeAll, {passive:true});
 })();
 </script>
 

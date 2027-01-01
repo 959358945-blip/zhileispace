@@ -2,7 +2,7 @@
   "schema_version": 1,
   "status": "ok",
   "provider": "Public RSS/Atom feeds",
-  "updated_at": "2027-01-01T06:57:52+00:00",
+  "updated_at": "2027-01-01T16:43:14+00:00",
   "item_count": 210,
   "source_count": 7,
   "successful_source_count": 7,
@@ -581,15 +581,6 @@
       "category": "行业报道"
     },
     {
-      "title": "Anthropic removes Claude feature that silently scanned your devices",
-      "summary": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The undisclosed \"Umber Finch\" module was uncovered by Chinese developer WildVariable, who found that it performed 153 native system queries about his PC and [&#8230;]",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
-      "published_at": "2026-12-29T11:11:29+00:00",
-      "source_id": "the-verge",
-      "source_name": "The Verge AI",
-      "category": "行业报道"
-    },
-    {
       "title": "AI’s gift to workers in 2027 could be more security holes to patch",
       "summary": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
       "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
@@ -722,6 +713,15 @@
       "published_at": "2026-12-24T15:00:00+00:00",
       "source_id": "techcrunch",
       "source_name": "TechCrunch AI",
+      "category": "行业报道"
+    },
+    {
+      "title": "Meet the new tech laws of 2027",
+      "summary": "As of today, AI and social media users in many states are living under new rules meant to limit online mental health hazards, rising energy costs, undisclosed AI deepfakes, and more. The laws include bans on algorithmic social media feeds for kids, demands for transparency for frontier AI model companies, and restrictions on how AI [&#8230;]",
+      "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+      "published_at": "2026-12-23T22:19:03+00:00",
+      "source_id": "the-verge",
+      "source_name": "The Verge AI",
       "category": "行业报道"
     },
     {

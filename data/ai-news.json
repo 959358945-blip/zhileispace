@@ -2,7 +2,7 @@
   "schema_version": 1,
   "status": "ok",
   "provider": "Public RSS/Atom feeds",
-  "updated_at": "2027-01-01T16:43:14+00:00",
+  "updated_at": "2027-01-01T23:40:29+00:00",
   "item_count": 210,
   "source_count": 7,
   "successful_source_count": 7,
@@ -58,6 +58,33 @@
     }
   ],
   "items": [
+    {
+      "title": "Plaud says a hacker may have accessed your private recordings and conversations",
+      "summary": "Has someone ever recorded you with a Plaud AI voice recorder? It's possible that a hacker now has a complete recording, transcription, and / or AI summary of things you said. Plaud just announced a data breach, one where a hacker actually accessed the data. Plaud is one of the most popular brands of standalone [&#8230;]",
+      "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+      "published_at": "2027-01-01T21:55:18+00:00",
+      "source_id": "the-verge",
+      "source_name": "The Verge AI",
+      "category": "行业报道"
+    },
+    {
+      "title": "How to regain control of your feed if you’re sticking with social media",
+      "summary": "Quitting social media is easier said than done. But, if you're tired of your feeds and aren't ready to give up social media altogether, you can take steps to reclaim your feed and make it work for you again.",
+      "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+      "published_at": "2027-01-01T18:00:00+00:00",
+      "source_id": "techcrunch",
+      "source_name": "TechCrunch AI",
+      "category": "行业报道"
+    },
+    {
+      "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+      "summary": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday, Anthropic wrote that \"Sift doesn't need all this data, and we shouldn't have sent it,\" as reported earlier by Axios and Business Insider. Sift's website says it [&#8230;]",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "published_at": "2027-01-01T16:56:47+00:00",
+      "source_id": "the-verge",
+      "source_name": "The Verge AI",
+      "category": "行业报道"
+    },
     {
       "title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
       "summary": "arXiv:2612.49216v1 Announce Type: new Abstract: Small language models (SLMs) have emerged as a promising solution for privacy-preserving, low-latency artificial intelligence on edge devices. However, SLM inference remains constrained by memory footprint and data-movement overhead, with the vocabulary-dependent language modeling head (LM-head) constituting a substantial bottleneck. Existing vocabulary-reduction methods reduce these costs but typically treat queries independently, overlooking the ",
@@ -446,13 +473,13 @@
       "category": "行业报道"
     },
     {
-      "title": "Claude’s office suite is a logical step toward workplace slopification",
-      "summary": "Claude's version of Google Docs makes perfect sense. If you spend a lot of time with Claude at work, and I know people who do, then why not have a handy place to build shareable documents right alongside the chatbot? But something slippery nagged at me as I tried using Claude's office suite over the [&#8230;]",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
-      "published_at": "2026-12-30T16:07:27+00:00",
-      "source_id": "the-verge",
-      "source_name": "The Verge AI",
-      "category": "行业报道"
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "summary": "",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "source_id": "huggingface",
+      "source_name": "Hugging Face",
+      "category": "开源生态"
     },
     {
       "title": "How to get the AI pop-ups in your Google Docs to go away",
@@ -489,15 +516,6 @@
       "source_id": "techcrunch",
       "source_name": "TechCrunch AI",
       "category": "行业报道"
-    },
-    {
-      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-      "summary": "",
-      "url": "https://huggingface.co/blog/agentic-resource-discovery",
-      "published_at": "2026-12-30T00:00:00+00:00",
-      "source_id": "huggingface",
-      "source_name": "Hugging Face",
-      "category": "开源生态"
     },
     {
       "title": "We dug, we pestered, we published: our favorite scoops of 2026",
@@ -561,15 +579,6 @@
       "source_id": "google-ai",
       "source_name": "Google AI",
       "category": "官方动态"
-    },
-    {
-      "title": "A guide to Congress’ big plans for Big Tech",
-      "summary": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they'll get a chance to put those plans into action. The election was dominated by messaging about accountability and affordability, some of which was connected to fears about AI data centers raising energy rates and tech [&#8230;]",
-      "url": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
-      "published_at": "2026-12-29T14:17:59+00:00",
-      "source_id": "the-verge",
-      "source_name": "The Verge AI",
-      "category": "行业报道"
     },
     {
       "title": "PlayStation has been training AI on your personal data for months",
@@ -702,15 +711,6 @@
       "summary": "The eccentricities of the tech industry are getting a little less amusing each year, especially as AI becomes more ubiquitous offline.",
       "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
       "published_at": "2026-12-24T16:01:28+00:00",
-      "source_id": "techcrunch",
-      "source_name": "TechCrunch AI",
-      "category": "行业报道"
-    },
-    {
-      "title": "Popular to-do app Things now works with ChatGPT and Claude",
-      "summary": "Users can now ask their preferred AI assistant to create to-dos, organize projects, and manage their schedules in Things.",
-      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
-      "published_at": "2026-12-24T15:00:00+00:00",
       "source_id": "techcrunch",
       "source_name": "TechCrunch AI",
       "category": "行业报道"

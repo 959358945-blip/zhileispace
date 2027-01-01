@@ -15,16 +15,7 @@ header{position:sticky;top:0;background:#080d19df;backdrop-filter:blur(16px);bor
 @media(max-width:900px){.compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.wrap{width:calc(100% - 24px)}nav{padding:12px 0}.navright{gap:12px}.hero{padding:48px 0 24px}.panel{padding:15px}.model-list{grid-template-columns:1fr}.compare-grid{grid-template-columns:1fr 1fr}.model-card{padding:12px}.score{font-size:24px}}
 
 /* AI Navigator 20.0 unified responsive navigation */
-.ainav20-nav{position:relative;z-index:50;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid var(--line,rgba(120,160,200,.2))}.ainav20-nav .brand{flex:0 0 auto;white-space:nowrap;text-decoration:none}.ainav20-links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.5vw,22px);min-width:0;color:var(--muted,#aab8cc);font-size:13px}.ainav20-links>a,.ainav20-group>summary{color:inherit;text-decoration:none;white-space:nowrap;cursor:pointer;list-style:none;transition:color .18s ease}.ainav20-links>a:hover,.ainav20-group>summary:hover,.ainav20-group[open]>summary{color:var(--cyan,#72eaff)}.ainav20-group{position:relative}.ainav20-group>summary::-webkit-details-marker{display:none}.ainav20-group>summary:after{content:"⌄";font-size:11px;margin-left:6px;opacity:.7}.ainav20-menu{display:none;position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);min-width:205px;padding:8px;border:1px solid var(--line,rgba(120,160,200,.25));border-radius:13px;background:rgba(10,19,34,.98);box-shadow:0 18px 48px rgba(0,0,0,.38);backdrop-filter:blur(16px)}.ainav20-group[open] .ainav20-menu{display:grid;gap:3px}.ainav20-menu a{display:block;padding:10px 12px;border-radius:8px;color:var(--muted,#aab8cc);text-decoration:none;white-space:nowrap}.ainav20-menu a:hover{background:rgba(74,190,230,.12);color:var(--cyan,#72eaff)}.ainav20-links .lang{flex:0 0 auto;white-space:nowrap}@media(max-width:900px){.ainav20-nav{align-items:flex-start;flex-direction:column;gap:12px;padding:14px 0}.ainav20-links{width:100%;justify-content:flex-start;flex-wrap:wrap;gap:10px 16px;padding-bottom:4px}.ainav20-menu{left:0;transform:none;top:calc(100% + 8px);z-index:60}}@media(max-width:520px){.ainav20-links{font-size:12px;gap:9px 13px}.ainav20-menu{position:fixed;left:14px;right:14px;top:auto;transform:none;min-width:0}.ainav20-menu a{white-space:normal}}
-
-
-/* AI Navigator 20.0.5 — click-first dropdowns */
-.ainav20-group{position:relative;z-index:1}
-.ainav20-group[open]{z-index:200}
-.ainav20-menu{z-index:210;pointer-events:auto}
-.ainav20-menu a{display:block;position:relative;z-index:1;width:100%;min-height:42px;box-sizing:border-box;padding:12px 14px;pointer-events:auto;cursor:pointer}
-
-.ainav20-group[open] .ainav20-menu{display:grid;gap:3px}
+.ainav20-nav{position:relative;z-index:50;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid var(--line,rgba(120,160,200,.2))}.ainav20-nav .brand{flex:0 0 auto;white-space:nowrap;text-decoration:none}.ainav20-links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.5vw,22px);min-width:0;color:var(--muted,#aab8cc);font-size:13px}.ainav20-links>a,.ainav20-group>summary{color:inherit;text-decoration:none;white-space:nowrap;cursor:pointer;list-style:none;transition:color .18s ease}.ainav20-links>a:hover,.ainav20-group>summary:hover,.ainav20-group[open]>summary{color:var(--cyan,#72eaff)}.ainav20-group{position:relative}.ainav20-group>summary::-webkit-details-marker{display:none}.ainav20-group>summary:after{content:"⌄";font-size:11px;margin-left:6px;opacity:.7}.ainav20-menu{display:none;position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);min-width:205px;padding:8px;border:1px solid var(--line,rgba(120,160,200,.25));border-radius:13px;background:rgba(10,19,34,.98);box-shadow:0 18px 48px rgba(0,0,0,.38);backdrop-filter:blur(16px)}.ainav20-group:hover .ainav20-menu,.ainav20-group[open] .ainav20-menu{display:grid;gap:3px}.ainav20-menu a{display:block;padding:10px 12px;border-radius:8px;color:var(--muted,#aab8cc);text-decoration:none;white-space:nowrap}.ainav20-menu a:hover{background:rgba(74,190,230,.12);color:var(--cyan,#72eaff)}.ainav20-links .lang{flex:0 0 auto;white-space:nowrap}@media(max-width:900px){.ainav20-nav{align-items:flex-start;flex-direction:column;gap:12px;padding:14px 0}.ainav20-links{width:100%;justify-content:flex-start;flex-wrap:wrap;gap:10px 16px;padding-bottom:4px}.ainav20-menu{left:0;transform:none;top:calc(100% + 8px);z-index:60}}@media(max-width:520px){.ainav20-links{font-size:12px;gap:9px 13px}.ainav20-menu{position:fixed;left:14px;right:14px;top:auto;transform:none;min-width:0}.ainav20-menu a{white-space:normal}}
 
 </style><style>header{position:sticky!important;top:0;z-index:9999!important}.ainav20-nav{z-index:9999!important}.ainav20-menu{z-index:10000!important}.hero{position:relative;z-index:0}</style></head>
 <body><header><div class="wrap"><nav class="ainav20-nav" aria-label="Main navigation"><a class="brand" href="/" aria-label="AI Navigator home">AI <span>NAVIGATOR</span></a><div class="ainav20-links"><details class="ainav20-group"><summary>AI 工具</summary><div class="ainav20-menu"><a href="/#tools">工具库 / Tool Library</a><a href="/#trending">热门推荐 / Trending</a><a href="/#featured">编辑精选 / Featured</a></div></details><details class="ainav20-group"><summary>模型中心</summary><div class="ainav20-menu"><a href="/rankings/">模型排行榜 / Rankings</a><a href="/compare/">模型对比 / Compare</a><a href="/recommend/">智能推荐 / Recommendations</a><a href="/models/">模型详情 / Model Profiles</a></div></details><details class="ainav20-group"><summary>行业情报</summary><div class="ainav20-menu"><a href="/news/">AI 新闻 / AI News</a><a href="/releases/">发布追踪 / Release Tracker</a><a href="/labs/">厂商情报 / Company Intelligence</a></div></details><details class="ainav20-group"><summary>模型分析</summary><div class="ainav20-menu"><a href="/history/">历史趋势 / History</a><a href="/insights/">深度分析 / Insights</a></div></details><a class="ainav20-about" href="/#about">关于平台</a><button class="lang" id="lang" type="button">EN / 中文</button></div></nav></div></header>
@@ -43,34 +34,4 @@ function renderResults(){const chosen=models.filter(m=>selected.has(m.model));if
 function applyLang(){document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));$('search').placeholder=t('search');$('labFilter').options[0].text=t('allLabs');updateCount();renderPicker();if(selected.size>=2)renderResults();else{$('results').innerHTML=`<strong>${t('emptyTitle')}</strong>${t('emptySub')}`}}
 async function load(){try{const r=await fetch('/data/model-rankings.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);data=await r.json();models=Array.isArray(data.models)?data.models:[];const requested=new URLSearchParams(location.search).get('models');if(requested){const wanted=requested.split(',').map(x=>x.trim()).filter(Boolean);wanted.forEach(n=>{if(models.some(m=>m.model===n)&&selected.size<4)selected.add(n)});}if(!models.length){$('modelList').innerHTML=`<div class="empty"><strong>${t('noData')}</strong>${t('noDataSub')}</div>`;return}const labs=[...new Set(models.map(m=>m.lab).filter(Boolean))].sort();$('labFilter').innerHTML=`<option value="">${t('allLabs')}</option>`+labs.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');renderPicker();updateCount();if(selected.size>=2)renderResults();else if(selected.size===1)$('results').innerHTML=`<strong>已加入 1 个推荐模型</strong><span>请再选择至少一个模型开始对比。</span>`}catch(e){$('modelList').innerHTML=`<div class="empty"><strong>${t('noData')}</strong>${esc(e.message)}</div>`}}
 $('lang').addEventListener('click',()=>{lang=lang==='zh'?'en':'zh';applyLang()});$('search').addEventListener('input',renderPicker);$('labFilter').addEventListener('change',renderPicker);$('clear').addEventListener('click',()=>{selected.clear();updateCount();renderPicker();renderResults()});$('compareBtn').addEventListener('click',()=>{if(selected.size<2){alert(t('two'));return}renderResults();$('resultPanel').scrollIntoView({behavior:'smooth',block:'start'})});load();
-</script>
-<script>
-(function () {
-  const nav = document.querySelector('.ainav20-nav');
-  if (!nav || nav.dataset.clickMenuReady === '1') return;
-  nav.dataset.clickMenuReady = '1';
-
-  const groups = Array.from(nav.querySelectorAll('.ainav20-group'));
-  const closeAll = () => groups.forEach(group => { group.open = false; });
-
-  groups.forEach(group => {
-    const summary = group.querySelector(':scope > summary');
-    summary.addEventListener('click', event => {
-      event.preventDefault();
-      const shouldOpen = !group.open;
-      groups.forEach(item => { item.open = false; });
-      group.open = shouldOpen;
-    });
-  });
-
-  document.addEventListener('click', event => {
-    if (!nav.contains(event.target)) closeAll();
-  });
-
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeAll();
-  });
-})();
-</script>
-
-</body></html>
+</script></body></html>
